@@ -25,7 +25,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,7 +38,7 @@ import androidx.core.content.ContextCompat
 fun MyModelScreen(viewModel: MyModelViewModel) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
-    var hasPermission by remember {
+    val hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
                 context,
