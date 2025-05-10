@@ -12,7 +12,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
-class MyModelViewModel @Inject constructor(
+class RecordingModel @Inject constructor(
     private val audioRecorder: AudioRecorder
 ) : ViewModel() {
 

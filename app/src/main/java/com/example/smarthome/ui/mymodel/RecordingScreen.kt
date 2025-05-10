@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,16 +32,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.navigation.NavController
 
 @Composable
-fun MyModelScreen(viewModel: MyModelViewModel) {
+fun RecordingScreen(viewModel: RecordingModel) {
     val context = LocalContext.current
+
     val uiState by viewModel.uiState.collectAsState()
     val hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.RECORD_AUDIO
+                context, Manifest.permission.RECORD_AUDIO
             ) == PackageManager.PERMISSION_GRANTED
         )
     }
@@ -57,10 +57,7 @@ fun MyModelScreen(viewModel: MyModelViewModel) {
         }
     }
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -70,9 +67,7 @@ fun MyModelScreen(viewModel: MyModelViewModel) {
         ) {
             Text(
                 text = "Smart Home",
-                style = MaterialTheme.typography.headlineLarge.copy(
-                    fontWeight = FontWeight.Bold
-                ),
+                style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary
             )
 
@@ -80,10 +75,8 @@ fun MyModelScreen(viewModel: MyModelViewModel) {
                 modifier = Modifier
                     .size(160.dp)
                     .background(
-                        color = if (uiState.isRecording)
-                            MaterialTheme.colorScheme.error
-                        else
-                            MaterialTheme.colorScheme.primary,
+                        color = if (uiState.isRecording) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.primary,
                         shape = CircleShape
                     )
                     .clickable(enabled = hasPermission) {
