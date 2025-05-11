@@ -7,13 +7,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.createGraph
-import com.example.smarthome.ui.mymodel.RecordingScreen
+import com.example.smarthome.ui.mymodel.HomeScreen
 
 @Composable
 fun Navigation(navController: NavHostController = rememberNavController()) {
-    val navGraph = navController.createGraph(startDestination = "recording") {
-        composable("recording") {
-            RecordingScreen(viewModel = hiltViewModel())
+    val navGraph = navController.createGraph(startDestination = "home") {
+        composable("home") {
+            HomeScreen(viewModel = hiltViewModel())
         }
     }
     NavHost(navController = navController, graph = navGraph)
