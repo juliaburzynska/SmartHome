@@ -75,4 +75,5 @@ dependencies {
     implementation("androidx.hilt:hilt-navigation-compose:1.1.0")
     implementation("androidx.navigation:navigation-compose:2.7.5")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
 }

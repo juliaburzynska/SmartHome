@@ -1,3 +1,31 @@
 <resources>
-    <string name="app_name">SmartHome</string>
+    <string name="app_name" translatable="false">Smart Home</string>
+    <string name="add_device">Add device</string>
+    <string name="add_new_device">Add new device</string>
+    <string name="custom_name">Custom name</string>
+    <string name="device_type">Device type</string>
+    <string name="device_added">Device added</string>
+    <string name="device_already_exists">Device with this name already exists in the room.</string>
+    <string name="fill_all_fields">Please fill all fields.</string>
+    <string name="room">Room</string>
+    <string name="press_and_speak">Press and speak</string>
+    <string name="select_type">Select type</string>
+    <string name="no_devices">No devices added yet.</string>
+    <string name="listening">Listening…</string>
+
+    <string name="device_type_light">Light</string>
+    <string name="device_type_washing_machine">Washing machine</string>
+    <string name="device_type_fridge">Fridge</string>
+    <string name="device_type_heater">Heater</string>
+    <string name="device_type_air_conditioner">Air conditioner</string>
+    <string name="device_type_tv">Tv</string>
+    <string name="device_type_speaker">Speaker</string>
+    <string name="device_type_lamp">Lamp</string>
+    <string name="device_type_door_lock">Door lock</string>
+    <string name="device_type_camera">Camera</string>
+    <string name="device_type_microwave">Microwave</string>
+    <string name="device_type_smart_plug">Smart plug</string>
+    <string name="device_type_thermostat">Thermostat</string>
 </resources>
+
+

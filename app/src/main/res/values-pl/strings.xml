@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name" translatable="false">Smart Home</string>
+    <string name="add_device">Dodaj urządzenie</string>
+    <string name="add_new_device">Dodaj nowe urządzenie</string>
+    <string name="custom_name">Niestandardowa nazwa</string>
+    <string name="device_type">Typ urządzenia</string>
+    <string name="device_added">Urządzenie dodane</string>
+    <string name="device_already_exists">Urządzenie o tej nazwie już istnieje w tym pokoju.</string>
+    <string name="fill_all_fields">Proszę wypełnić wszystkie pola.</string>
+    <string name="room">Pokój</string>
+    <string name="press_and_speak">Naciśnij i mów</string>
+    <string name="select_type">Wybierz typ</string>
+    <string name="no_devices">Nie dodano jeszcze żadnych urządzeń.</string>
+    <string name="listening">Słucham…</string>
+
+    <string name="device_type_light">Światło</string>
+    <string name="device_type_washing_machine">Pralka</string>
+    <string name="device_type_fridge">Lodówka</string>
+    <string name="device_type_heater">Grzejnik</string>
+    <string name="device_type_air_conditioner">Klimatyzator</string>
+    <string name="device_type_tv">Telewizor</string>
+    <string name="device_type_speaker">Głośnik</string>
+    <string name="device_type_lamp">Lampa</string>
+    <string name="device_type_door_lock">Zamek drzwi</string>
+    <string name="device_type_camera">Kamera</string>
+    <string name="device_type_microwave">Mikrofalówka</string>
+    <string name="device_type_smart_plug">Inteligentna wtyczka</string>
+    <string name="device_type_thermostat">Termostat</string>
+</resources>

@@ -1,18 +1,22 @@
-package com.example.smarthome.ui.mymodel
+package com.example.smarthome.ui.viewModels
 
 import androidx.lifecycle.ViewModel
 import com.example.smarthome.data.AudioRecorder
 import com.example.smarthome.data.VoiceRecognizer
+import com.example.smarthome.model.DeviceRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeModel @Inject constructor(
+class HomeViewModel @Inject constructor(
     private val audioRecorder: AudioRecorder,
-    private val voiceRecognizer: VoiceRecognizer
+    private val voiceRecognizer: VoiceRecognizer,
+    private val repository: DeviceRepository
 ) : ViewModel() {
+
+    val devices = repository.devices
 
     private val _uiState = MutableStateFlow(ListeningUiState())
     val uiState: StateFlow<ListeningUiState> = _uiState
