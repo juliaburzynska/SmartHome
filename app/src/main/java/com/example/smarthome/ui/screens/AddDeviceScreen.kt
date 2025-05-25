@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.example.smarthome.R
 import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,6 +39,7 @@ fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
     var customName by remember { mutableStateOf(TextFieldValue("")) }
     var room by remember { mutableStateOf(TextFieldValue("")) }
     var errorMessage by remember { mutableStateOf("") }
+    val coroutineScope = rememberCoroutineScope()
 
     var expanded by remember { mutableStateOf(false) }
 
@@ -109,16 +112,19 @@ fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
 
         Button(
             onClick = {
-                if (selectedType != null && customName.text.isNotBlank() && room.text.isNotBlank()) {
-                    val success = viewModel.addDevice(customName.text, room.text, selectedType!!)
-                    if (success) {
-                        Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                        onDeviceAdded()
+                coroutineScope.launch {
+                    if (selectedType != null && customName.text.isNotBlank() && room.text.isNotBlank()) {
+                        val success =
+                            viewModel.addDevice(customName.text, room.text, selectedType!!)
+                        if (success) {
+                            Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                            onDeviceAdded()
+                        } else {
+                            errorMessage = deviceExistsText
+                        }
                     } else {
-                        errorMessage = deviceExistsText
+                        errorMessage = fillAllFieldsText
                     }
-                } else {
-                    errorMessage = fillAllFieldsText
                 }
             },
             modifier = Modifier.fillMaxWidth()

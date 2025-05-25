@@ -17,21 +17,41 @@ import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.smarthome.R
+import kotlinx.serialization.Serializable
 
-enum class DeviceType(val icon: ImageVector) {
-    LIGHT(Icons.Default.Lightbulb),
-    WASHING_MACHINE(Icons.Default.LocalLaundryService),
-    FRIDGE(Icons.Default.Kitchen),
-    HEATER(Icons.Default.Fireplace),
-    AIR_CONDITIONER(Icons.Default.Air),
-    TV(Icons.Default.Tv),
-    SPEAKER(Icons.Default.Speaker),
-    LAMP(Icons.Default.Light),
-    DOOR_LOCK(Icons.Default.Lock),
-    CAMERA(Icons.Default.Camera),
-    MICROWAVE(Icons.Default.Microwave),
-    SMART_PLUG(Icons.Default.Power),
-    THERMOSTAT(Icons.Default.Thermostat);
+@Serializable
+enum class DeviceType {
+    LIGHT,
+    WASHING_MACHINE,
+    FRIDGE,
+    HEATER,
+    AIR_CONDITIONER,
+    TV,
+    SPEAKER,
+    LAMP,
+    DOOR_LOCK,
+    CAMERA,
+    MICROWAVE,
+    SMART_PLUG,
+    THERMOSTAT;
+
+    fun getIcon(): ImageVector {
+        return when (this) {
+            LIGHT -> Icons.Default.Lightbulb
+            WASHING_MACHINE -> Icons.Default.LocalLaundryService
+            FRIDGE -> Icons.Default.Kitchen
+            HEATER -> Icons.Default.Fireplace
+            AIR_CONDITIONER -> Icons.Default.Air
+            TV -> Icons.Default.Tv
+            SPEAKER -> Icons.Default.Speaker
+            LAMP -> Icons.Default.Light
+            DOOR_LOCK -> Icons.Default.Lock
+            CAMERA -> Icons.Default.Camera
+            MICROWAVE -> Icons.Default.Microwave
+            SMART_PLUG -> Icons.Default.Power
+            THERMOSTAT -> Icons.Default.Thermostat
+        }
+    }
 
     @StringRes
     fun getDisplayNameRes(): Int = when (this) {

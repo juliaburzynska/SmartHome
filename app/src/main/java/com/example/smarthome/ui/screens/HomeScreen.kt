@@ -188,7 +188,7 @@ private fun DeviceItem(device: Device) {
             modifier = Modifier.padding(12.dp)
         ) {
             Icon(
-                imageVector = device.type.icon,
+                imageVector = device.type.getIcon(),
                 contentDescription = null,
                 modifier = Modifier.size(32.dp)
             )
