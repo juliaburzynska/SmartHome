@@ -73,7 +73,7 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
 
     LaunchedEffect(uiState.recognizedText) {
         if (uiState.recognizedText.isNotBlank()) {
-            viewModel.sendRecognizedTextToServer(uiState.recognizedText)
+            viewModel.onRecognizedTextChange(uiState.recognizedText)
         }
     }
 
