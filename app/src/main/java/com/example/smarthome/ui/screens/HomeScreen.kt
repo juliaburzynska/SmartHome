@@ -71,6 +71,12 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
         }
     }
 
+    LaunchedEffect(uiState.recognizedText) {
+        if (uiState.recognizedText.isNotBlank()) {
+            viewModel.sendRecognizedTextToServer(uiState.recognizedText)
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier

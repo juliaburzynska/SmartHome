@@ -59,8 +59,6 @@ class VoiceRecognizer @Inject constructor(
                     delay(3000)
                     uiState.value = uiState.value.copy(recognizedText = "")
                 }
-
-
             }
 
             override fun onPartialResults(partialResults: Bundle?) {}
