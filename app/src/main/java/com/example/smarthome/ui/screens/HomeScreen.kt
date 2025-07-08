@@ -45,6 +45,7 @@ import androidx.core.content.ContextCompat
 import androidx.navigation.NavHostController
 import com.example.smarthome.R
 import com.example.smarthome.model.Device
+import com.example.smarthome.model.formatDeviceState
 import com.example.smarthome.ui.viewModels.HomeViewModel
 
 @Composable
@@ -205,6 +206,11 @@ private fun DeviceItem(device: Device) {
                     text = "${device.room} • ${device.type.name.lowercase().replace("_", " ")}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                )
+                Text(
+                    text = formatDeviceState(device.state),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                 )
             }
         }

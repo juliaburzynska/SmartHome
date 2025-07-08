@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -19,7 +21,29 @@ private val Context.dataStore by preferencesDataStore(name = "devices")
 class DeviceRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        classDiscriminator = "type"
+        serializersModule = SerializersModule {
+            polymorphic(DeviceState::class) {
+                subclass(LightState::class, LightState.serializer())
+                subclass(WashingMachineState::class, WashingMachineState.serializer())
+                subclass(FridgeState::class, FridgeState.serializer())
+                subclass(HeaterState::class, HeaterState.serializer())
+                subclass(AirConditionerState::class, AirConditionerState.serializer())
+                subclass(TvState::class, TvState.serializer())
+                subclass(SpeakerState::class, SpeakerState.serializer())
+                subclass(LampState::class, LampState.serializer())
+                subclass(DoorLockState::class, DoorLockState.serializer())
+                subclass(CameraState::class, CameraState.serializer())
+                subclass(MicrowaveState::class, MicrowaveState.serializer())
+                subclass(SmartPlugState::class, SmartPlugState.serializer())
+                subclass(ThermostatState::class, ThermostatState.serializer())
+            }
+        }
+    }
+
+
     private val devicesKey = stringPreferencesKey("devices_json")
 
     private val _devices = MutableStateFlow<List<Device>>(emptyList())
@@ -44,7 +68,8 @@ class DeviceRepository @Inject constructor(
             return false
         }
 
-        val newDevice = Device(name, room, type)
+        val initialState = DeviceStateFactory.createInitialState(type)
+        val newDevice = Device(name, room, type, initialState)
         val updatedList = _devices.value + newDevice
         _devices.value = updatedList
         saveDevices(updatedList)

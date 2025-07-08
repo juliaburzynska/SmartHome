@@ -7,4 +7,5 @@ data class Device(
     val name: String,
     val room: String,
     val type: DeviceType,
+    val state: DeviceState
 )
