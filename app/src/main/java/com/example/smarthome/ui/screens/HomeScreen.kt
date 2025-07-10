@@ -54,6 +54,8 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
 
+    // MK: może da się zapakować sprawy związane z permission w osobną funkcję?
+
     val hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
@@ -78,6 +80,18 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
         }
     }
 
+    // MK - rozne screeny w zalenosci od orientacji można zaimplementować tak:
+    //    val configuration = LocalConfiguration.current
+    //    when (configuration.orientation) {
+    //        Configuration.ORIENTATION_LANDSCAPE -> {
+    //            HorizontalHomeScreen()
+    //        }
+    //        else -> {
+    //            VerticalHomeScreen(  )
+    //        }
+    //    }
+
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -85,6 +99,10 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
                 .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
+            // MK - zrobić ekstrakcję zgrupowanych elementów (przycisk dodawania + lista /  przycisk do mówienia),
+            // które będą rozłożone na kolumny
+            // do osobnych funkcji żeby nie powtarzać ich w Horizontal i Vertical screen
             Text(
                 text = stringResource(id = R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
@@ -165,6 +183,9 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
     }
 }
 
+
+// MK - jeśli plik robi się przydługi to można wyrzucić takie elementy jak lista urządzeń czy
+// device item do osbnego pliku np. założyć paczkę ui.components i tam dodać plik devices
 
 @Composable
 private fun DeviceList(devices: List<Device>) {

@@ -32,6 +32,11 @@ import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
+
+// MK - jeśli Pani chce zrobić różnicowanie vertical/horizontal również tutaj to trzeba będzie
+// zrobić podobny refactoring co na home screen
+
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {

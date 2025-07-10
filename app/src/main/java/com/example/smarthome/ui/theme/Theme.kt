@@ -33,6 +33,8 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
+// MK - wygląda że ten Theme nie jest używany - albo wyrzucić albo wykorzystać. Mamy VCS więc nie zginie :)
+
 @Composable
 fun SmartHomeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

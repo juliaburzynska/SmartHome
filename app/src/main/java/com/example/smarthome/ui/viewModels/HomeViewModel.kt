@@ -20,6 +20,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val voiceRecognizer: VoiceRecognizer,
+    // MK - zmieniłbym nazwę repository na deviceRepository
     repository: DeviceRepository
 ) : ViewModel() {
 

@@ -19,7 +19,8 @@ private val Context.dataStore by preferencesDataStore(name = "devices")
 
 @Singleton
 class DeviceRepository @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val deviceStateFactory: DeviceStateFactory
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -68,7 +69,7 @@ class DeviceRepository @Inject constructor(
             return false
         }
 
-        val initialState = DeviceStateFactory.createInitialState(type)
+        val initialState = deviceStateFactory.createState(type)
         val newDevice = Device(name, room, type, initialState)
         val updatedList = _devices.value + newDevice
         _devices.value = updatedList
