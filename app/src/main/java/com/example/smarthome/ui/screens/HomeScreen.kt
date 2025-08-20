@@ -26,6 +26,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,7 +36,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -91,93 +91,105 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
     //        }
     //    }
 
-
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .background(MaterialTheme.colorScheme.background)
         ) {
 
-            // MK - zrobić ekstrakcję zgrupowanych elementów (przycisk dodawania + lista /  przycisk do mówienia),
-            // które będą rozłożone na kolumny
-            // do osobnych funkcji żeby nie powtarzać ich w Horizontal i Vertical screen
-            Text(
-                text = stringResource(id = R.string.app_name),
-                style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 64.dp, bottom = 16.dp)
-            )
-
-            Button(onClick = { navController.navigate("add_device") }) {
-                Text(text = stringResource(id = R.string.add_device))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Box(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(88.dp * 4)
+                    .fillMaxSize()
+                    .padding(horizontal = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (devices.isEmpty()) {
-                    NoDevicesPlaceholder()
-                } else {
-                    DeviceList(devices = devices)
-                }
-            }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = stringResource(id = R.string.press_and_speak),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
-
-            Box(
-                modifier = Modifier
-                    .size(160.dp)
-                    .background(
-                        color = if (uiState.isListening) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.primary,
-                        shape = CircleShape
-                    )
-                    .clickable(enabled = hasPermission) {
-                        if (!uiState.isListening) {
-                            viewModel.startVoiceRecognition()
-                        }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (uiState.isListening) Icons.Filled.Mic else Icons.Filled.MicOff,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(72.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(48.dp))
-        }
-
-        if (uiState.isListening || uiState.recognizedText.isNotEmpty()) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 32.dp)
-                    .fillMaxWidth()
-                    .background(Color.LightGray, shape = MaterialTheme.shapes.medium)
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
+                // MK - zrobić ekstrakcję zgrupowanych elementów (przycisk dodawania + lista /  przycisk do mówienia),
+                // które będą rozłożone na kolumny
+                // do osobnych funkcji żeby nie powtarzać ich w Horizontal i Vertical screen
                 Text(
-                    text = uiState.recognizedText.ifEmpty { stringResource(id = R.string.listening) },
-                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurface
+                    text = stringResource(id = R.string.app_name),
+                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 64.dp, bottom = 16.dp)
                 )
+
+                Button(onClick = { navController.navigate("add_device") }) {
+                    Text(text = stringResource(id = R.string.add_device))
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(88.dp * 4)
+                ) {
+                    if (devices.isEmpty()) {
+                        NoDevicesPlaceholder()
+                    } else {
+                        DeviceList(devices = devices)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Text(
+                    text = stringResource(id = R.string.press_and_speak),
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium),
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+
+                Box(
+                    modifier = Modifier
+                        .size(160.dp)
+                        .background(
+                            color = if (uiState.isListening) MaterialTheme.colorScheme.error
+                            else MaterialTheme.colorScheme.primary,
+                            shape = CircleShape
+                        )
+                        .clickable(enabled = hasPermission) {
+                            if (!uiState.isListening) {
+                                viewModel.startVoiceRecognition()
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = if (uiState.isListening) Icons.Filled.Mic else Icons.Filled.MicOff,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(72.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(48.dp))
+            }
+
+            if (uiState.isListening || uiState.recognizedText.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 32.dp)
+                        .fillMaxWidth()
+                        .background(
+                            MaterialTheme.colorScheme.surface,
+                            shape = MaterialTheme.shapes.medium
+                        )
+                        .padding(16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = uiState.recognizedText.ifEmpty { stringResource(id = R.string.listening) },
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             }
         }
     }
@@ -218,6 +230,7 @@ private fun DeviceItem(device: Device) {
             Icon(
                 imageVector = device.type.getIcon(),
                 contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(32.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))

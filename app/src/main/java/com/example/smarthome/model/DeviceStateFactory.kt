@@ -1,13 +1,10 @@
 package com.example.smarthome.model
 
-
-// MK jak mówiłem zamknąć za abstrakcją np.
-
-interface DeviceStateFactory{
+interface DeviceStateFactory {
     fun createState(type: DeviceType): DeviceState
 }
 
-class InitialDeviceStateFactory : DeviceStateFactory{
+class InitialDeviceStateFactory : DeviceStateFactory {
     override fun createState(type: DeviceType): DeviceState = when (type) {
         DeviceType.LIGHT -> LightState()
         DeviceType.WASHING_MACHINE -> WashingMachineState()
@@ -25,8 +22,6 @@ class InitialDeviceStateFactory : DeviceStateFactory{
     }
 }
 
-// MK - dodałem plik Appmodule w nowej paczce di. Tam znajduje się funkcja provide..Factory, która
-// mówi jaki typ factory ma zostać wstrzyknięty jak potrzeba DeviceStateFactory.
-// Jeśli trzeba będzie zmienić to tam
+
 
 

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.SmartHome" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.SmartHome" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+
     <style name="Theme.SmartHome.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenBackground">@color/background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/logo_inset</item>
         <item name="postSplashScreenTheme">@style/Theme.SmartHome</item>
     </style>

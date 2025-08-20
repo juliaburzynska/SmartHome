@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
 import com.example.smarthome.navigation.Navigation
+import com.example.smarthome.ui.theme.SmartHomeTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -14,8 +15,10 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         setContent {
-            val navController = rememberNavController()
-            Navigation(navController)
+            SmartHomeTheme {
+                val navController = rememberNavController()
+                Navigation(navController)
+            }
         }
     }
 }

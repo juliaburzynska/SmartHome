@@ -12,6 +12,8 @@
     <string name="select_type">Select type</string>
     <string name="no_devices">No devices added yet.</string>
     <string name="listening">Listening…</string>
+    <string name="mic_permissions">Grant microphone permissions</string>
+
 
     <string name="device_type_light">Light</string>
     <string name="device_type_washing_machine">Washing machine</string>

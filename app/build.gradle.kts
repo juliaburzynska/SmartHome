@@ -84,4 +84,5 @@ dependencies {
     implementation("io.ktor:ktor-client-serialization:2.3.5")
     implementation("io.ktor:ktor-client-content-negotiation:2.3.5")
     implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.5")
+    implementation("com.google.android.material:material:1.11.0")
 }

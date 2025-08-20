@@ -20,14 +20,13 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val voiceRecognizer: VoiceRecognizer,
-    // MK - zmieniłbym nazwę repository na deviceRepository
-    repository: DeviceRepository
+    deviceRepository: DeviceRepository
 ) : ViewModel() {
 
     @Serializable
     data class Command(val command: String)
 
-    val devices = repository.devices
+    val devices = deviceRepository.devices
 
     private val _uiState = MutableStateFlow(ListeningUiState())
     val uiState: StateFlow<ListeningUiState> = _uiState

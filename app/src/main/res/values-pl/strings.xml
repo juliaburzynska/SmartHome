@@ -12,6 +12,7 @@
     <string name="select_type">Wybierz typ</string>
     <string name="no_devices">Nie dodano jeszcze żadnych urządzeń.</string>
     <string name="listening">Słucham…</string>
+    <string name="mic_permissions">Nadaj uprawnienia mikrofonu</string>
 
     <string name="device_type_light">Światło</string>
     <string name="device_type_washing_machine">Pralka</string>
