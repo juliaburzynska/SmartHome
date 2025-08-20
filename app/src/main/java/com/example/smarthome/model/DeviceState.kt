@@ -93,6 +93,7 @@ data class ThermostatState(
     val isHeating: Boolean = false
 ) : DeviceState
 
+//dodać polski
 @Composable
 fun formatDeviceState(state: DeviceState): String = when (state) {
     is LightState -> "Status: ${if (state.isOn) "On" else "Off"}"
