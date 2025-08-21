@@ -1,13 +1,23 @@
 package com.example.smarthome.ui.screens
 
+import android.content.res.Configuration
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -24,7 +34,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -34,127 +46,290 @@ import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
+@Composable
+fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
+    val configuration = LocalConfiguration.current
 
-// MK - jeśli Pani chce zrobić różnicowanie vertical/horizontal również tutaj to trzeba będzie
-// zrobić podobny refactoring co na home screen
+    when (configuration.orientation) {
+        Configuration.ORIENTATION_LANDSCAPE -> {
+            HorizontalAddDeviceScreen(viewModel = viewModel, onDeviceAdded = onDeviceAdded)
+        }
 
+        else -> {
+            VerticalAddDeviceScreen(viewModel = viewModel, onDeviceAdded = onDeviceAdded)
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
+private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
     var selectedType by remember { mutableStateOf<DeviceType?>(null) }
     var customName by remember { mutableStateOf(TextFieldValue("")) }
     var room by remember { mutableStateOf(TextFieldValue("")) }
     var errorMessage by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
 
-    var expanded by remember { mutableStateOf(false) }
-
     val context = LocalContext.current
-
     val deviceAddedText = stringResource(id = R.string.device_added)
     val deviceExistsText = stringResource(id = R.string.device_already_exists)
     val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
 
+    val handleAddClick: () -> Unit = {
+        coroutineScope.launch {
+            if (selectedType != null &&
+                customName.text.isNotBlank() &&
+                room.text.isNotBlank()
+            ) {
+
+                val success = viewModel.addDevice(customName.text, room.text, selectedType!!)
+                if (success) {
+                    Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                    onDeviceAdded()
+                } else {
+                    errorMessage = deviceExistsText
+                }
+            } else {
+                errorMessage = fillAllFieldsText
+            }
+        }
+    }
+
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(
+                WindowInsets.statusBars
+                    .union(WindowInsets.navigationBars)
+                    .union(WindowInsets.displayCutout)
+            ),
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
-        )
-        {
-            Text(
-                text = stringResource(id = R.string.add_new_device),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 64.dp)
-            )
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            AddDeviceHeader()
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = customName,
-                onValueChange = { customName = it },
-                label = { Text(text = stringResource(id = R.string.custom_name)) },
-                modifier = Modifier.fillMaxWidth()
-            )
+            CustomNameField(value = customName, onValueChange = { customName = it })
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = room,
-                onValueChange = { room = it },
-                label = { Text(text = stringResource(id = R.string.room)) },
-                modifier = Modifier.fillMaxWidth()
-            )
+            RoomField(value = room, onValueChange = { room = it })
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            ExposedDropdownMenuBox(
-                expanded = expanded,
-                onExpandedChange = { expanded = !expanded }
+            DeviceTypeDropdown(selectedType = selectedType) { type ->
+                selectedType = type
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            AddDeviceButton(
+                onClick = handleAddClick
+            )
+
+            ErrorMessage(message = errorMessage)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
+    var selectedType by remember { mutableStateOf<DeviceType?>(null) }
+    var customName by remember { mutableStateOf(TextFieldValue("")) }
+    var room by remember { mutableStateOf(TextFieldValue("")) }
+    var errorMessage by remember { mutableStateOf("") }
+    val coroutineScope = rememberCoroutineScope()
+
+    val context = LocalContext.current
+    val deviceAddedText = stringResource(id = R.string.device_added)
+    val deviceExistsText = stringResource(id = R.string.device_already_exists)
+    val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
+
+    val handleAddClick: () -> Unit = {
+        coroutineScope.launch {
+            if (selectedType != null &&
+                customName.text.isNotBlank() &&
+                room.text.isNotBlank()
             ) {
-                TextField(
-                    readOnly = true,
-                    value = selectedType?.let { stringResource(it.getDisplayNameRes()) }
-                        ?: stringResource(id = R.string.select_type),
-                    onValueChange = {},
-                    label = { Text(text = stringResource(id = R.string.device_type)) },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                    modifier = Modifier.menuAnchor()
-                )
 
-                ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
-                ) {
-                    DeviceType.entries.forEach { type ->
-                        DropdownMenuItem(
-                            text = { Text(text = stringResource(type.getDisplayNameRes())) },
-                            onClick = {
-                                selectedType = type
-                                expanded = false
-                            },
-                            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
-                        )
-                    }
+                val success = viewModel.addDevice(customName.text, room.text, selectedType!!)
+                if (success) {
+                    Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                    onDeviceAdded()
+                } else {
+                    errorMessage = deviceExistsText
                 }
+            } else {
+                errorMessage = fillAllFieldsText
             }
+        }
+    }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Button(
-                onClick = {
-                    coroutineScope.launch {
-                        if (selectedType != null && customName.text.isNotBlank() && room.text.isNotBlank()) {
-                            val success =
-                                viewModel.addDevice(customName.text, room.text, selectedType!!)
-                            if (success) {
-                                Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                                onDeviceAdded()
-                            } else {
-                                errorMessage = deviceExistsText
-                            }
-                        } else {
-                            errorMessage = fillAllFieldsText
-                        }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(
+                WindowInsets.statusBars
+                    .union(WindowInsets.navigationBars)
+                    .union(WindowInsets.displayCutout)
+            ),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(3f)
+                    .padding(end = 16.dp)
             ) {
-                Text(text = stringResource(id = R.string.add_device))
+                AddDeviceHeader()
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                CustomNameField(value = customName, onValueChange = { customName = it })
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                RoomField(value = room, onValueChange = { room = it })
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                DeviceTypeDropdown(selectedType = selectedType) { type ->
+                    selectedType = type
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                ErrorMessage(message = errorMessage)
             }
 
-            if (errorMessage.isNotBlank()) {
-                Text(
-                    text = errorMessage,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(top = 8.dp)
+            Column(
+                modifier = Modifier.weight(2f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                AddDeviceButton(
+                    onClick = handleAddClick,
                 )
             }
         }
+    }
+}
+
+
+@Composable
+private fun AddDeviceHeader() {
+    Text(
+        text = stringResource(id = R.string.add_new_device),
+        style = MaterialTheme.typography.headlineMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+    )
+}
+
+@Composable
+private fun CustomNameField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(text = stringResource(id = R.string.custom_name)) },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+private fun RoomField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(text = stringResource(id = R.string.room)) },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeviceTypeDropdown(
+    selectedType: DeviceType?,
+    onTypeSelected: (DeviceType) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded }
+    ) {
+        TextField(
+            readOnly = true,
+            value = selectedType?.let { stringResource(it.getDisplayNameRes()) }
+                ?: stringResource(id = R.string.select_type),
+            onValueChange = {},
+            label = { Text(text = stringResource(id = R.string.device_type)) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier
+                .menuAnchor()
+                .fillMaxWidth()
+        )
+
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DeviceType.entries.forEach { type ->
+                DropdownMenuItem(
+                    text = { Text(text = stringResource(type.getDisplayNameRes())) },
+                    onClick = {
+                        onTypeSelected(type)
+                        expanded = false
+                    },
+                    modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddDeviceButton(
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        enabled = true,
+        modifier = Modifier
+            .height(56.dp)
+            .fillMaxWidth(0.7f),
+        shape = RoundedCornerShape(50),
+    ) {
+        Text(text = stringResource(id = R.string.add_device))
+    }
+}
+
+@Composable
+private fun ErrorMessage(message: String) {
+    if (message.isNotBlank()) {
+        Text(
+            text = message,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }
