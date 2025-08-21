@@ -27,4 +27,31 @@
     <string name="device_type_microwave">Mikrofalówka</string>
     <string name="device_type_smart_plug">Inteligentna wtyczka</string>
     <string name="device_type_thermostat">Termostat</string>
+
+    <string name="state_on">Wł.</string>
+    <string name="state_off">Wył.</string>
+
+    <string name="state_running">Działa (%d min)</string>
+    <string name="state_idle">Bezczynny</string>
+
+    <string name="temperature_c">Temperatura: %d°C</string>
+    <string name="heating_to_c">Grzanie: %d°C</string>
+    <string name="ac_status_power">Temperatura: %d°C, Moc: %d</string>
+
+
+    <string name="tv_channel_volume">Kanał %d, Głośn. %d</string>
+
+    <string name="speaker_volume">Wł., Głośn. %d</string>
+
+    <string name="brightness_percent">Jasność: %d%%</string>
+
+    <string name="lock_locked">Zamknięty</string>
+    <string name="lock_unlocked">Otwarty</string>
+
+    <string name="camera_recording">Nagrywa</string>
+    <string name="camera_idle">Bezczynna</string>
+
+    <string name="microwave_running">%ds</string>
+
+    <string name="thermostat_status">%d°C</string>
 </resources>

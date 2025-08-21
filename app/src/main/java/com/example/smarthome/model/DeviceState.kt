@@ -1,6 +1,8 @@
 package com.example.smarthome.model
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.example.smarthome.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -21,6 +23,7 @@ data class WashingMachineState(
 @Serializable
 @SerialName("fridge")
 data class FridgeState(
+    val isOn: Boolean = false,
     val temperature: Int = 4
 ) : DeviceState
 
@@ -89,24 +92,118 @@ data class SmartPlugState(
 @Serializable
 @SerialName("thermostat")
 data class ThermostatState(
+    val isOn: Boolean = false,
     val targetTemperature: Int = 21,
     val isHeating: Boolean = false
 ) : DeviceState
 
-//dodać polski
 @Composable
-fun formatDeviceState(state: DeviceState): String = when (state) {
-    is LightState -> "Status: ${if (state.isOn) "On" else "Off"}"
-    is WashingMachineState -> "Status: ${if (state.isRunning) "Running (${state.remainingMinutes} min)" else "Idle"}"
-    is FridgeState -> "Temperature: ${state.temperature}°C"
-    is HeaterState -> "Heating: ${if (state.isOn) "${state.temperature}°C" else "Off"}"
-    is AirConditionerState -> "AC: ${if (state.isOn) "${state.temperature}°C, Power ${state.powerLevel}" else "Off"}"
-    is TvState -> "TV: ${if (state.isOn) "Ch ${state.channel}, Vol ${state.volume}" else "Off"}"
-    is SpeakerState -> "Speaker: ${if (state.isOn) "On, Vol ${state.volume}" else "Off"}"
-    is LampState -> "Brightness: ${state.brightness}%"
-    is DoorLockState -> "Lock: ${if (state.isLocked) "Locked" else "Unlocked"}"
-    is CameraState -> "Camera: ${if (state.isRecording) "Recording" else "Idle"}"
-    is MicrowaveState -> "Microwave: ${if (state.isRunning) "${state.timeLeft}s" else "Off"}"
-    is SmartPlugState -> "Smart Plug: ${if (state.isOn) "On" else "Off"}"
-    is ThermostatState -> "Thermostat: ${state.targetTemperature}°C"
+fun formatDeviceState(state: DeviceState): String {
+    val context = LocalContext.current
+
+    return when (state) {
+        is LightState -> {
+            if (state.isOn) {
+                context.getString(R.string.state_on)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is WashingMachineState -> {
+            if (state.isRunning) {
+                context.getString(R.string.state_running, state.remainingMinutes)
+            } else {
+                context.getString(R.string.state_idle)
+            }
+        }
+
+        is FridgeState -> {
+            if (state.isOn) {
+                context.getString(R.string.temperature_c, state.temperature)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is HeaterState -> {
+            if (state.isOn) {
+                context.getString(R.string.heating_to_c, state.temperature)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is AirConditionerState -> {
+            if (state.isOn) {
+                context.getString(R.string.ac_status_power, state.temperature, state.powerLevel)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is TvState -> {
+            if (state.isOn) {
+                context.getString(R.string.tv_channel_volume, state.channel, state.volume)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is SpeakerState -> {
+            if (state.isOn) {
+                context.getString(R.string.speaker_volume, state.volume)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is LampState -> {
+            if (state.isOn) {
+                context.getString(R.string.brightness_percent, state.brightness)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is DoorLockState -> {
+            if (state.isLocked) {
+                context.getString(R.string.lock_locked)
+            } else {
+                context.getString(R.string.lock_unlocked)
+            }
+        }
+
+        is CameraState -> {
+            if (state.isRecording) {
+                context.getString(R.string.camera_recording)
+            } else {
+                context.getString(R.string.camera_idle)
+            }
+        }
+
+        is MicrowaveState -> {
+            if (state.isRunning) {
+                context.getString(R.string.microwave_running, state.timeLeft)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is SmartPlugState -> {
+            if (state.isOn) {
+                context.getString(R.string.state_on)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+
+        is ThermostatState -> {
+            if (state.isOn) {
+                context.getString(R.string.thermostat_status, state.targetTemperature)
+            } else {
+                context.getString(R.string.state_off)
+            }
+        }
+    }
 }
