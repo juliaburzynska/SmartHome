@@ -46,6 +46,7 @@ import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
+//po obroceniu ekranu usuwa sie zawartosc pol tekstowych
 @Composable
 fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
     val configuration = LocalConfiguration.current
@@ -67,12 +68,10 @@ private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: (
     var selectedType by remember { mutableStateOf<DeviceType?>(null) }
     var customName by remember { mutableStateOf(TextFieldValue("")) }
     var room by remember { mutableStateOf(TextFieldValue("")) }
-    var errorMessage by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
 
     val context = LocalContext.current
     val deviceAddedText = stringResource(id = R.string.device_added)
-    val deviceExistsText = stringResource(id = R.string.device_already_exists)
     val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
 
     val handleAddClick: () -> Unit = {
@@ -82,15 +81,23 @@ private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: (
                 room.text.isNotBlank()
             ) {
 
-                val success = viewModel.addDevice(customName.text, room.text, selectedType!!)
-                if (success) {
-                    Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                    onDeviceAdded()
-                } else {
-                    errorMessage = deviceExistsText
-                }
+                val result = viewModel.addDevice(customName.text, room.text, selectedType!!)
+
+                result
+                    .onSuccess {
+                        Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                        onDeviceAdded()
+                    }
+                    .onFailure { error ->
+                        Toast.makeText(
+                            context,
+                            error.message ?: R.string.unknown_error.toString(),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+
             } else {
-                errorMessage = fillAllFieldsText
+                Toast.makeText(context, fillAllFieldsText, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -132,8 +139,6 @@ private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: (
             AddDeviceButton(
                 onClick = handleAddClick
             )
-
-            ErrorMessage(message = errorMessage)
         }
     }
 }
@@ -144,12 +149,10 @@ private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded:
     var selectedType by remember { mutableStateOf<DeviceType?>(null) }
     var customName by remember { mutableStateOf(TextFieldValue("")) }
     var room by remember { mutableStateOf(TextFieldValue("")) }
-    var errorMessage by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
 
     val context = LocalContext.current
     val deviceAddedText = stringResource(id = R.string.device_added)
-    val deviceExistsText = stringResource(id = R.string.device_already_exists)
     val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
 
     val handleAddClick: () -> Unit = {
@@ -159,15 +162,23 @@ private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded:
                 room.text.isNotBlank()
             ) {
 
-                val success = viewModel.addDevice(customName.text, room.text, selectedType!!)
-                if (success) {
-                    Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                    onDeviceAdded()
-                } else {
-                    errorMessage = deviceExistsText
-                }
+                val result = viewModel.addDevice(customName.text, room.text, selectedType!!)
+
+                result
+                    .onSuccess {
+                        Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                        onDeviceAdded()
+                    }
+                    .onFailure { error ->
+                        Toast.makeText(
+                            context,
+                            error.message ?: R.string.unknown_error.toString(),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+
             } else {
-                errorMessage = fillAllFieldsText
+                Toast.makeText(context, fillAllFieldsText, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -211,8 +222,6 @@ private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded:
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
-
-                ErrorMessage(message = errorMessage)
             }
 
             Column(
@@ -320,16 +329,5 @@ private fun AddDeviceButton(
         shape = RoundedCornerShape(50),
     ) {
         Text(text = stringResource(id = R.string.add_device))
-    }
-}
-
-@Composable
-private fun ErrorMessage(message: String) {
-    if (message.isNotBlank()) {
-        Text(
-            text = message,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(top = 8.dp)
-        )
     }
 }

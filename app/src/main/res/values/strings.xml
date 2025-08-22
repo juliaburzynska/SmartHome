@@ -6,6 +6,10 @@
     <string name="device_type">Device type</string>
     <string name="device_added">Device added</string>
     <string name="device_already_exists">Device with this name already exists in the room.</string>
+    <string name="network_error">Network error: check your connection.</string>
+    <string name="server_error">Server error. Please try again later.</string>
+    <string name="invalid_data">Invalid data sent to server.</string>
+    <string name="unknown_error">Unknown error occurred.</string>
     <string name="fill_all_fields">Please fill all fields.</string>
     <string name="room">Room</string>
     <string name="press_and_speak">Press and speak</string>

@@ -44,7 +44,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    suspend fun sendRecognizedTextToServer(text: String) {
+    private suspend fun sendRecognizedTextToServer(text: String) {
         try {
             NetworkModule.client.post("${NetworkModule.BASE_URL}/recognize") {
                 contentType(ContentType.Application.Json)
@@ -61,3 +61,6 @@ data class ListeningUiState(
     var isListening: Boolean = false,
     var recognizedText: String = ""
 )
+
+//dodać get na serwer z aktualnymi stanami urządzeń
+//dodac obsluge bledow z toastami

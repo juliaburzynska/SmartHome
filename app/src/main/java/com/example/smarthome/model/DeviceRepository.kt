@@ -4,14 +4,24 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.smarthome.API.NetworkModule
+import com.example.smarthome.API.NetworkModule.client
+import com.example.smarthome.R
 import com.example.smarthome.util.collectInBackground
 import dagger.hilt.android.qualifiers.ApplicationContext
+import io.ktor.client.plugins.ClientRequestException
+import io.ktor.client.plugins.ServerResponseException
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -64,17 +74,40 @@ class DeviceRepository @Inject constructor(
         }
     }
 
-    suspend fun addDevice(name: String, room: String, type: DeviceType): Boolean {
-        if (_devices.value.any { it.name == name && it.room == room }) {
-            return false
-        }
+    suspend fun addDevice(name: String, room: String, type: DeviceType): Result<Unit> {
+        return try {
+            client.post("${NetworkModule.BASE_URL}/addnewdevice") {
+                contentType(ContentType.Application.Json)
+                setBody(
+                    mapOf(
+                        "name" to name,
+                        "room" to room,
+                        "type" to type.serialName
+                    )
+                )
+            }
 
-        val initialState = deviceStateFactory.createState(type)
-        val newDevice = Device(name, room, type, initialState)
-        val updatedList = _devices.value + newDevice
-        _devices.value = updatedList
-        saveDevices(updatedList)
-        return true
+            val initialState = deviceStateFactory.createState(type)
+            val newDevice = Device(name, room, type, initialState)
+            val updatedList = _devices.value + newDevice
+            _devices.value = updatedList
+            saveDevices(updatedList)
+
+            Result.success(Unit)
+        } catch (e: ClientRequestException) {
+            val errorMessage = when (e.response.status.value) {
+                400 -> context.getString(R.string.invalid_data)
+                409 -> context.getString(R.string.device_already_exists)
+                else -> context.getString(R.string.server_error)
+            }
+            Result.failure(Exception(errorMessage))
+        } catch (e: ServerResponseException) {
+            Result.failure(Exception(context.getString(R.string.server_error)))
+        } catch (e: IOException) {
+            Result.failure(Exception(context.getString(R.string.network_error)))
+        } catch (e: Exception) {
+            Result.failure(Exception(context.getString(R.string.unknown_error)))
+        }
     }
 
     private suspend fun saveDevices(devices: List<Device>) {

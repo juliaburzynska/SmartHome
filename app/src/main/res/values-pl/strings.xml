@@ -6,6 +6,10 @@
     <string name="device_type">Typ urządzenia</string>
     <string name="device_added">Urządzenie dodane</string>
     <string name="device_already_exists">Urządzenie o tej nazwie już istnieje w tym pokoju.</string>
+    <string name="network_error">Błąd sieci: sprawdź swoje połączenie.</string>
+    <string name="server_error">Błąd serwera. Spróbuj ponownie później.</string>
+    <string name="invalid_data">Nieprawidłowe dane wysłane do serwera.</string>
+    <string name="unknown_error">Wystąpił nieznany błąd.</string>
     <string name="fill_all_fields">Proszę wypełnić wszystkie pola.</string>
     <string name="room">Pokój</string>
     <string name="press_and_speak">Naciśnij i mów</string>

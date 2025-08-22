@@ -8,6 +8,7 @@ import kotlinx.serialization.json.Json
 
 object NetworkModule {
     val client = HttpClient(CIO) {
+        expectSuccess = true
         install(ContentNegotiation) {
             json(Json {
                 prettyPrint = true

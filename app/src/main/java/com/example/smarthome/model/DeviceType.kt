@@ -20,20 +20,20 @@ import com.example.smarthome.R
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class DeviceType {
-    LIGHT,
-    WASHING_MACHINE,
-    FRIDGE,
-    HEATER,
-    AIR_CONDITIONER,
-    TV,
-    SPEAKER,
-    LAMP,
-    DOOR_LOCK,
-    CAMERA,
-    MICROWAVE,
-    SMART_PLUG,
-    THERMOSTAT;
+enum class DeviceType(val serialName: String) {
+    LIGHT("light"),
+    WASHING_MACHINE("washing_machine"),
+    FRIDGE("fridge"),
+    HEATER("heater"),
+    AIR_CONDITIONER("air_conditioner"),
+    TV("tv"),
+    SPEAKER("speaker"),
+    LAMP("lamp"),
+    DOOR_LOCK("door_lock"),
+    CAMERA("camera"),
+    MICROWAVE("microwave"),
+    SMART_PLUG("smart_plug"),
+    THERMOSTAT("thermostat");
 
     fun getIcon(): ImageVector {
         return when (this) {

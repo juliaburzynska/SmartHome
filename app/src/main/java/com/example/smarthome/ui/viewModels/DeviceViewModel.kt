@@ -11,7 +11,7 @@ class DeviceViewModel @Inject constructor(
     private val repository: DeviceRepository
 ) : ViewModel() {
 
-    suspend fun addDevice(name: String, room: String, type: DeviceType): Boolean {
+    suspend fun addDevice(name: String, room: String, type: DeviceType): Result<Unit> {
         return repository.addDevice(name, room, type)
     }
 }

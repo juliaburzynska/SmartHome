@@ -49,24 +49,9 @@ import com.example.smarthome.ui.components.DeviceListSection
 import com.example.smarthome.ui.permissions.RememberAudioPermissionState
 import com.example.smarthome.ui.viewModels.HomeViewModel
 
-
 @Composable
 fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
     LocalContext.current
-    val uiState by viewModel.uiState.collectAsState()
-    var hasPermission by remember { mutableStateOf(false) }
-
-    RememberAudioPermissionState(
-        onPermissionGranted = { hasPermission = true },
-        onPermissionDenied = { hasPermission = false }
-    )
-
-    LaunchedEffect(uiState.recognizedText) {
-        if (uiState.recognizedText.isNotBlank()) {
-            viewModel.onRecognizedTextChange(uiState.recognizedText)
-        }
-    }
-
     val configuration = LocalConfiguration.current
 
     when (configuration.orientation) {
