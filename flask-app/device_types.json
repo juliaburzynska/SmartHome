@@ -1,0 +1,41 @@
+{
+  "light": {
+    "default_state": { "type": "light", "isOn": false }
+  },
+  "washing_machine": {
+    "default_state": { "type": "washing_machine", "isRunning": false, "remainingMinutes": 0 }
+  },
+  "fridge": {
+    "default_state": { "type": "fridge", "isOn": false, "temperature": 4 }
+  },
+  "heater": {
+    "default_state": { "type": "heater", "isOn": false, "temperature": 22 }
+  },
+  "air_conditioner": {
+    "default_state": { "type": "air_conditioner", "isOn": false, "temperature": 24, "powerLevel": 2 }
+  },
+  "tv": {
+    "default_state": { "type": "tv", "isOn": false, "volume": 10, "channel": 1 }
+  },
+  "speaker": {
+    "default_state": { "type": "speaker", "isOn": false, "volume": 50 }
+  },
+  "lamp": {
+    "default_state": { "type": "lamp", "isOn": false, "brightness": 100 }
+  },
+  "door_lock": {
+    "default_state": { "type": "door_lock", "isLocked": true }
+  },
+  "camera": {
+    "default_state": { "type": "camera", "isRecording": false }
+  },
+  "microwave": {
+    "default_state": { "type": "microwave", "isRunning": false, "timeLeft": 0 }
+  },
+  "smart_plug": {
+    "default_state": { "type": "smart_plug", "isOn": false }
+  },
+  "thermostat": {
+    "default_state": { "type": "thermostat", "isOn": false, "targetTemperature": 21, "isHeating": false }
+  }
+}
