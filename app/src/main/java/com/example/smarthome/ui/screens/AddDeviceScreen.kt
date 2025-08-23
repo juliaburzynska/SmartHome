@@ -33,6 +33,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,61 +49,75 @@ import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
 //po obroceniu ekranu usuwa sie zawartosc pol tekstowych
+//wyciagnac handleaddclick
+
 @Composable
 fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
+
+    val deviceTypeSaver: Saver<DeviceType?, String> = Saver(
+        save = { it?.name ?: "" },
+        restore = { saved -> saved.takeIf { it.isNotEmpty() }?.let { DeviceType.valueOf(it) } }
+    )
+
+    var selectedType by rememberSaveable(stateSaver = deviceTypeSaver) {
+        mutableStateOf<DeviceType?>(null)
+    }
+    var customName by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(TextFieldValue(""))
+    }
+    var room by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(TextFieldValue(""))
+    }
+
+    val onAddClick = rememberHandleAddClick(
+        selectedType = selectedType,
+        customName = customName,
+        room = room,
+        viewModel = viewModel,
+        onDeviceAdded = onDeviceAdded
+    )
+
     val configuration = LocalConfiguration.current
 
     when (configuration.orientation) {
         Configuration.ORIENTATION_LANDSCAPE -> {
-            HorizontalAddDeviceScreen(viewModel = viewModel, onDeviceAdded = onDeviceAdded)
+            HorizontalAddDeviceScreen(
+                selectedType = selectedType,
+                onTypeSelected = { selectedType = it },
+                customName = customName,
+                onCustomNameChange = { customName = it },
+                room = room,
+                onRoomChange = { room = it },
+                onAddClick = onAddClick
+            )
         }
-
         else -> {
-            VerticalAddDeviceScreen(viewModel = viewModel, onDeviceAdded = onDeviceAdded)
+            VerticalAddDeviceScreen(
+                selectedType = selectedType,
+                onTypeSelected = { selectedType = it },
+                customName = customName,
+                onCustomNameChange = { customName = it },
+                room = room,
+                onRoomChange = { room = it },
+                onAddClick = onAddClick
+            )
         }
     }
+
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
-    var selectedType by remember { mutableStateOf<DeviceType?>(null) }
-    var customName by remember { mutableStateOf(TextFieldValue("")) }
-    var room by remember { mutableStateOf(TextFieldValue("")) }
-    val coroutineScope = rememberCoroutineScope()
-
-    val context = LocalContext.current
-    val deviceAddedText = stringResource(id = R.string.device_added)
-    val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
-
-    val handleAddClick: () -> Unit = {
-        coroutineScope.launch {
-            if (selectedType != null &&
-                customName.text.isNotBlank() &&
-                room.text.isNotBlank()
-            ) {
-
-                val result = viewModel.addDevice(customName.text, room.text, selectedType!!)
-
-                result
-                    .onSuccess {
-                        Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                        onDeviceAdded()
-                    }
-                    .onFailure { error ->
-                        Toast.makeText(
-                            context,
-                            error.message ?: R.string.unknown_error.toString(),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-
-            } else {
-                Toast.makeText(context, fillAllFieldsText, Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
+private fun VerticalAddDeviceScreen(
+    selectedType: DeviceType?,
+    onTypeSelected: (DeviceType) -> Unit,
+    customName: TextFieldValue,
+    onCustomNameChange: (TextFieldValue) -> Unit,
+    room: TextFieldValue,
+    onRoomChange: (TextFieldValue) -> Unit,
+    onAddClick: () -> Unit
+)
+{
     Surface(
         modifier = Modifier
             .fillMaxSize()
@@ -122,67 +138,35 @@ private fun VerticalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: (
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            CustomNameField(value = customName, onValueChange = { customName = it })
+            CustomNameField(value = customName, onValueChange = onCustomNameChange)
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            RoomField(value = room, onValueChange = { room = it })
+            RoomField(value = room, onValueChange = onRoomChange)
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            DeviceTypeDropdown(selectedType = selectedType) { type ->
-                selectedType = type
-            }
+            DeviceTypeDropdown(selectedType = selectedType, onTypeSelected = onTypeSelected)
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            AddDeviceButton(
-                onClick = handleAddClick
-            )
+            AddDeviceButton(onClick = onAddClick)
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
-    var selectedType by remember { mutableStateOf<DeviceType?>(null) }
-    var customName by remember { mutableStateOf(TextFieldValue("")) }
-    var room by remember { mutableStateOf(TextFieldValue("")) }
-    val coroutineScope = rememberCoroutineScope()
-
-    val context = LocalContext.current
-    val deviceAddedText = stringResource(id = R.string.device_added)
-    val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
-
-    val handleAddClick: () -> Unit = {
-        coroutineScope.launch {
-            if (selectedType != null &&
-                customName.text.isNotBlank() &&
-                room.text.isNotBlank()
-            ) {
-
-                val result = viewModel.addDevice(customName.text, room.text, selectedType!!)
-
-                result
-                    .onSuccess {
-                        Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
-                        onDeviceAdded()
-                    }
-                    .onFailure { error ->
-                        Toast.makeText(
-                            context,
-                            error.message ?: R.string.unknown_error.toString(),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-
-            } else {
-                Toast.makeText(context, fillAllFieldsText, Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
+private fun HorizontalAddDeviceScreen(
+    selectedType: DeviceType?,
+    onTypeSelected: (DeviceType) -> Unit,
+    customName: TextFieldValue,
+    onCustomNameChange: (TextFieldValue) -> Unit,
+    room: TextFieldValue,
+    onRoomChange: (TextFieldValue) -> Unit,
+    onAddClick: () -> Unit
+)
+{
     Surface(
         modifier = Modifier
             .fillMaxSize()
@@ -209,17 +193,15 @@ private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded:
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                CustomNameField(value = customName, onValueChange = { customName = it })
+                CustomNameField(value = customName, onValueChange = onCustomNameChange)
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                RoomField(value = room, onValueChange = { room = it })
+                RoomField(value = room, onValueChange = onRoomChange)
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                DeviceTypeDropdown(selectedType = selectedType) { type ->
-                    selectedType = type
-                }
+                DeviceTypeDropdown(selectedType = selectedType, onTypeSelected = onTypeSelected)
 
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -229,9 +211,7 @@ private fun HorizontalAddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded:
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                AddDeviceButton(
-                    onClick = handleAddClick,
-                )
+                AddDeviceButton(onClick = onAddClick)
             }
         }
     }
@@ -329,5 +309,47 @@ private fun AddDeviceButton(
         shape = RoundedCornerShape(50),
     ) {
         Text(text = stringResource(id = R.string.add_device))
+    }
+}
+
+@Composable
+private fun rememberHandleAddClick(
+    selectedType: DeviceType?,
+    customName: TextFieldValue,
+    room: TextFieldValue,
+    viewModel: DeviceViewModel,
+    onDeviceAdded: () -> Unit
+): () -> Unit {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val deviceAddedText = stringResource(id = R.string.device_added)
+    val fillAllFieldsText = stringResource(id = R.string.fill_all_fields)
+    val unknownErrorText = stringResource(id = R.string.unknown_error)
+
+    return remember(selectedType, customName, room, viewModel, onDeviceAdded) {
+        {
+            scope.launch {
+                if (selectedType != null &&
+                    customName.text.isNotBlank() &&
+                    room.text.isNotBlank()
+                ) {
+                    val result = viewModel.addDevice(customName.text, room.text, selectedType)
+                    result
+                        .onSuccess {
+                            Toast.makeText(context, deviceAddedText, Toast.LENGTH_SHORT).show()
+                            onDeviceAdded()
+                        }
+                        .onFailure { error ->
+                            Toast.makeText(
+                                context,
+                                error.message ?: unknownErrorText,
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                } else {
+                    Toast.makeText(context, fillAllFieldsText, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 }
