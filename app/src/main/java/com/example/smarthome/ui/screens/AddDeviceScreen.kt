@@ -48,9 +48,6 @@ import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
-//po obroceniu ekranu usuwa sie zawartosc pol tekstowych
-//wyciagnac handleaddclick
-
 @Composable
 fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
 
@@ -91,6 +88,7 @@ fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
                 onAddClick = onAddClick
             )
         }
+
         else -> {
             VerticalAddDeviceScreen(
                 selectedType = selectedType,
@@ -116,8 +114,7 @@ private fun VerticalAddDeviceScreen(
     room: TextFieldValue,
     onRoomChange: (TextFieldValue) -> Unit,
     onAddClick: () -> Unit
-)
-{
+) {
     Surface(
         modifier = Modifier
             .fillMaxSize()
@@ -165,8 +162,7 @@ private fun HorizontalAddDeviceScreen(
     room: TextFieldValue,
     onRoomChange: (TextFieldValue) -> Unit,
     onAddClick: () -> Unit
-)
-{
+) {
     Surface(
         modifier = Modifier
             .fillMaxSize()
