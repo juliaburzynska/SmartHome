@@ -67,6 +67,7 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
 
 @Composable
 private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
@@ -78,7 +79,7 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
 
     LaunchedEffect(uiState.recognizedText) {
         if (uiState.recognizedText.isNotBlank()) {
-            viewModel.onRecognizedTextChange(uiState.recognizedText)
+            viewModel.onRecognizedTextChange(uiState.recognizedText, context)
         }
     }
 
@@ -140,6 +141,7 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
 
 @Composable
 private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
@@ -151,7 +153,7 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
 
     LaunchedEffect(uiState.recognizedText) {
         if (uiState.recognizedText.isNotBlank()) {
-            viewModel.onRecognizedTextChange(uiState.recognizedText)
+            viewModel.onRecognizedTextChange(uiState.recognizedText, context)
         }
     }
 

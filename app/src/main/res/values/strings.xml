@@ -35,29 +35,33 @@
 
     <string name="state_on">On</string>
     <string name="state_off">Off</string>
-
     <string name="state_running">Running (%d min)</string>
     <string name="state_idle">Idle</string>
-
     <string name="temperature_c">Temperature: %d°C</string>
     <string name="heating_to_c">Heating: %d°C</string>
     <string name="ac_status_power">Temperature: %d°C, Power: %d</string>
-
     <string name="tv_channel_volume">Ch %d, Vol %d</string>
-
     <string name="speaker_volume">On, Vol %d</string>
-
     <string name="brightness_percent">Brightness: %d%%</string>
-
     <string name="lock_locked">Locked</string>
     <string name="lock_unlocked">Unlocked</string>
-
     <string name="camera_recording">Recording</string>
     <string name="camera_idle">Idle</string>
-
     <string name="microwave_running">%ds</string>
-
     <string name="thermostat_status">%d°C</string>
+
+    <string name="voice_error_no_match">Could not recognize speech</string>
+    <string name="voice_error_network">Network error during speech recognition</string>
+    <string name="voice_error_server">Server error during speech recognition</string>
+    <string name="voice_error_timeout">Speech recognition timed out</string>
+    <string name="voice_error_busy">Recognition service is busy</string>
+    <string name="voice_error_insufficient_permissions">Insufficient permissions for speech recognition</string>
+    <string name="voice_error_other">Speech recognition error</string>
+
+    <string name="command_sent_successfully">Command sent successfully</string>
+    <string name="command_send_failed_network">Failed to send command: network error</string>
+    <string name="command_send_failed_server">Failed to send command: server error</string>
+    <string name="command_send_failed_unknown">Failed to send command: unknown error</string>
 </resources>
 
 

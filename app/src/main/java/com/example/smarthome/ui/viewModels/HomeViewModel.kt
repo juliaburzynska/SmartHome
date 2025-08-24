@@ -1,9 +1,11 @@
 package com.example.smarthome.ui.viewModels
 
-import android.util.Log
+import android.content.Context
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.smarthome.API.NetworkModule
+import com.example.smarthome.R
 import com.example.smarthome.data.VoiceRecognizer
 import com.example.smarthome.model.DeviceRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -11,6 +13,7 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -36,23 +39,72 @@ class HomeViewModel @Inject constructor(
         voiceRecognizer.startVoiceRecognition(_uiState)
     }
 
-    fun onRecognizedTextChange(text: String) {
+    fun onRecognizedTextChange(text: String, context: Context) {
         if (text.isNotBlank()) {
             viewModelScope.launch {
-                sendRecognizedTextToServer(text)
+                sendRecognizedTextToServer(text, context)
             }
         }
     }
 
-    private suspend fun sendRecognizedTextToServer(text: String) {
+    private suspend fun sendRecognizedTextToServer(text: String, context: Context) {
         try {
-            NetworkModule.client.post("${NetworkModule.BASE_URL}/recognize") {
+            val response = NetworkModule.client.post("${NetworkModule.BASE_URL}/recognize") {
                 contentType(ContentType.Application.Json)
                 setBody(Command(text))
             }
-            Log.d("HomeViewModel", "Command sent: $text")
+
+            when {
+                response.status.isSuccess() -> {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.command_sent_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                response.status.value in 400..499 -> {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.command_send_failed_network),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                response.status.value in 500..599 -> {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.command_send_failed_server),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                else -> {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.command_send_failed_unknown),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        } catch (e: java.net.UnknownHostException) {
+            Toast.makeText(
+                context,
+                context.getString(R.string.command_send_failed_network),
+                Toast.LENGTH_SHORT
+            ).show()
+        } catch (e: java.net.SocketTimeoutException) {
+            Toast.makeText(
+                context,
+                context.getString(R.string.command_send_failed_network),
+                Toast.LENGTH_SHORT
+            ).show()
         } catch (e: Exception) {
-            Log.e("HomeViewModel", "Failed to send command", e)
+            Toast.makeText(
+                context,
+                context.getString(R.string.command_send_failed_unknown),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }
@@ -63,4 +115,3 @@ data class ListeningUiState(
 )
 
 //dodać get na serwer z aktualnymi stanami urządzeń
-//dodac obsluge bledow z toastami

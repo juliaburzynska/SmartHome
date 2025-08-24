@@ -34,28 +34,31 @@
 
     <string name="state_on">Wł.</string>
     <string name="state_off">Wył.</string>
-
     <string name="state_running">Działa (%d min)</string>
     <string name="state_idle">Bezczynny</string>
-
     <string name="temperature_c">Temperatura: %d°C</string>
     <string name="heating_to_c">Grzanie: %d°C</string>
     <string name="ac_status_power">Temperatura: %d°C, Moc: %d</string>
-
-
     <string name="tv_channel_volume">Kanał %d, Głośn. %d</string>
-
     <string name="speaker_volume">Wł., Głośn. %d</string>
-
     <string name="brightness_percent">Jasność: %d%%</string>
-
     <string name="lock_locked">Zamknięty</string>
     <string name="lock_unlocked">Otwarty</string>
-
     <string name="camera_recording">Nagrywa</string>
     <string name="camera_idle">Bezczynna</string>
-
     <string name="microwave_running">%ds</string>
-
     <string name="thermostat_status">%d°C</string>
+
+    <string name="voice_error_no_match">Nie udało się rozpoznać mowy</string>
+    <string name="voice_error_network">Błąd sieci podczas rozpoznawania mowy</string>
+    <string name="voice_error_server">Błąd serwera podczas rozpoznawania mowy</string>
+    <string name="voice_error_timeout">Przekroczono czas oczekiwania na mowę</string>
+    <string name="voice_error_busy">Usługa rozpoznawania jest zajęta</string>
+    <string name="voice_error_insufficient_permissions">Brak uprawnień do rozpoznawania mowy</string>
+    <string name="voice_error_other">Błąd rozpoznawania mowy</string>
+
+    <string name="command_sent_successfully">Polecenie wysłane pomyślnie</string>
+    <string name="command_send_failed_network">Nie udało się wysłać polecenia: błąd sieci</string>
+    <string name="command_send_failed_server">Nie udało się wysłać polecenia: błąd serwera</string>
+    <string name="command_send_failed_unknown">Nie udało się wysłać polecenia: nieznany błąd</string>
 </resources>

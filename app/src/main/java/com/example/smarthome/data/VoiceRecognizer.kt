@@ -6,7 +6,17 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import android.speech.SpeechRecognizer.ERROR_AUDIO
+import android.speech.SpeechRecognizer.ERROR_CLIENT
+import android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
+import android.speech.SpeechRecognizer.ERROR_NETWORK
+import android.speech.SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+import android.speech.SpeechRecognizer.ERROR_NO_MATCH
+import android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY
+import android.speech.SpeechRecognizer.ERROR_SERVER
+import android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT
 import android.widget.Toast
+import com.example.smarthome.R
 import com.example.smarthome.ui.viewModels.ListeningUiState
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -39,18 +49,26 @@ class VoiceRecognizer @Inject constructor(
             override fun onEndOfSpeech() {}
 
             override fun onError(error: Int) {
-                Toast.makeText(
-                    context,
-                    "Error while speech recognition: $error",
-                    Toast.LENGTH_SHORT
-                )
+                val errorMessageRes: Int = when (error) {
+                    ERROR_AUDIO -> R.string.voice_error_network
+                    ERROR_CLIENT -> R.string.voice_error_other
+                    ERROR_INSUFFICIENT_PERMISSIONS -> R.string.voice_error_insufficient_permissions
+                    ERROR_NETWORK -> R.string.voice_error_network
+                    ERROR_NETWORK_TIMEOUT -> R.string.voice_error_timeout
+                    ERROR_NO_MATCH -> R.string.voice_error_no_match
+                    ERROR_RECOGNIZER_BUSY -> R.string.voice_error_busy
+                    ERROR_SERVER -> R.string.voice_error_server
+                    ERROR_SPEECH_TIMEOUT -> R.string.voice_error_timeout
+                    else -> R.string.voice_error_other
+                }
+                Toast.makeText(context, context.getString(errorMessageRes), Toast.LENGTH_SHORT)
                     .show()
                 uiState.value = uiState.value.copy(isListening = false)
             }
 
             override fun onResults(results: Bundle?) {
                 val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                val text = matches?.get(0) ?: "No speech recognized"
+                val text = matches?.get(0) ?: context.getString(R.string.voice_error_no_match)
                 uiState.value = uiState.value.copy(
                     isListening = false,
                     recognizedText = text
