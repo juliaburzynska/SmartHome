@@ -67,7 +67,10 @@ def add_new_device():
         "name": name,
         "room": room,
         "type": device_type,
-        "state": default_state
+        "state": {
+            "stateType": device_type,
+            **default_state
+        }
     }), 201
 
 
@@ -78,11 +81,13 @@ def get_actual_states():
         with sqlite3.connect(DATABASE) as conn:
             cursor = conn.execute('SELECT name, room, type, state_json FROM devices')
             for row in cursor:
+                state = json.loads(row[3])
+                state["stateType"] = row[2]
                 devices.append({
                     "name": row[0],
                     "room": row[1],
                     "type": row[2],
-                    "state": json.loads(row[3])
+                    "state": state
                 })
     except Exception as e:
         return jsonify({"error": str(e)}), 500
