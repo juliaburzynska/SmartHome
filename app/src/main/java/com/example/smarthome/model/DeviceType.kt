@@ -17,23 +17,49 @@ import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.smarthome.R
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class DeviceType(val serialName: String) {
-    LIGHT("light"),
-    WASHING_MACHINE("washing_machine"),
-    FRIDGE("fridge"),
-    HEATER("heater"),
-    AIR_CONDITIONER("air_conditioner"),
-    TV("tv"),
-    SPEAKER("speaker"),
-    LAMP("lamp"),
-    DOOR_LOCK("door_lock"),
-    CAMERA("camera"),
-    MICROWAVE("microwave"),
-    SMART_PLUG("smart_plug"),
-    THERMOSTAT("thermostat");
+enum class DeviceType {
+    @SerialName("light")
+    LIGHT,
+
+    @SerialName("washing_machine")
+    WASHING_MACHINE,
+
+    @SerialName("fridge")
+    FRIDGE,
+
+    @SerialName("heater")
+    HEATER,
+
+    @SerialName("air_conditioner")
+    AIR_CONDITIONER,
+
+    @SerialName("tv")
+    TV,
+
+    @SerialName("speaker")
+    SPEAKER,
+
+    @SerialName("lamp")
+    LAMP,
+
+    @SerialName("door_lock")
+    DOOR_LOCK,
+
+    @SerialName("camera")
+    CAMERA,
+
+    @SerialName("microwave")
+    MICROWAVE,
+
+    @SerialName("smart_plug")
+    SMART_PLUG,
+
+    @SerialName("thermostat")
+    THERMOSTAT;
 
     fun getIcon(): ImageVector {
         return when (this) {

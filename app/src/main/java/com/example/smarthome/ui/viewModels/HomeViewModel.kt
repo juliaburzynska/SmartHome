@@ -23,7 +23,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val voiceRecognizer: VoiceRecognizer,
-    deviceRepository: DeviceRepository
+    private val deviceRepository: DeviceRepository
 ) : ViewModel() {
 
     @Serializable
@@ -43,6 +43,17 @@ class HomeViewModel @Inject constructor(
         if (text.isNotBlank()) {
             viewModelScope.launch {
                 sendRecognizedTextToServer(text, context)
+            }
+        }
+    }
+
+    fun refreshDevicesOnce(context: Context) {
+        viewModelScope.launch {
+            val result = deviceRepository.refreshFromServer()
+            if (result.isFailure) {
+                val message = result.exceptionOrNull()?.message
+                    ?: context.getString(R.string.unknown_error)
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
             }
         }
     }

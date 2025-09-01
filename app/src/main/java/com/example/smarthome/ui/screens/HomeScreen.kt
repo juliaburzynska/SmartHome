@@ -24,7 +24,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,17 +44,32 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavHostController
 import com.example.smarthome.R
 import com.example.smarthome.ui.components.AddDeviceSection
 import com.example.smarthome.ui.components.DeviceListSection
 import com.example.smarthome.ui.permissions.RememberAudioPermissionState
 import com.example.smarthome.ui.viewModels.HomeViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
-    LocalContext.current
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val configuration = LocalConfiguration.current
+
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (isActive) {
+                viewModel.refreshDevicesOnce(context)
+                delay(30_000)
+            }
+        }
+    }
 
     when (configuration.orientation) {
         Configuration.ORIENTATION_LANDSCAPE -> {
@@ -107,6 +124,9 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
             ) {
                 AppHeader()
                 AddDeviceSection { navController.navigate("add_device") }
+                IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
+                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
+                }
                 DeviceListSection(devices = devices)
                 VoiceInputSection(
                     isListening = uiState.isListening,
@@ -181,6 +201,9 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
             ) {
                 AppHeader()
                 AddDeviceSection { navController.navigate("add_device") }
+                IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
+                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
+                }
                 Spacer(modifier = Modifier.height(16.dp))
                 DeviceListSection(devices = devices)
             }

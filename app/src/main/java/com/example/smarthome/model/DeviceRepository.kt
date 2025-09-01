@@ -11,10 +11,13 @@ import com.example.smarthome.util.collectInBackground
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
+import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -34,7 +37,7 @@ class DeviceRepository @Inject constructor(
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
-        classDiscriminator = "type"
+        classDiscriminator = "stateType"
         serializersModule = SerializersModule {
             polymorphic(DeviceState::class) {
                 subclass(LightState::class, LightState.serializer())
@@ -82,7 +85,7 @@ class DeviceRepository @Inject constructor(
                     mapOf(
                         "name" to name,
                         "room" to room,
-                        "type" to type.serialName
+                        "type" to type.name.lowercase()
                     )
                 )
             }
@@ -114,6 +117,28 @@ class DeviceRepository @Inject constructor(
         val jsonString = json.encodeToString(devices)
         context.dataStore.edit { preferences ->
             preferences[devicesKey] = jsonString
+        }
+    }
+
+    suspend fun refreshFromServer(): Result<Unit> {
+        return try {
+            val response = client.get("${NetworkModule.BASE_URL}/actualstates")
+            if (!response.status.isSuccess()) {
+                return Result.failure(Exception(context.getString(R.string.server_error)))
+            }
+
+            val payload = response.bodyAsText()
+            val remoteDevices: List<Device> = json.decodeFromString(payload)
+
+            if (remoteDevices != _devices.value) {
+                _devices.value = remoteDevices
+                saveDevices(remoteDevices)
+            }
+            Result.success(Unit)
+        } catch (e: IOException) {
+            Result.failure(Exception(context.getString(R.string.network_error)))
+        } catch (e: Exception) {
+            Result.failure(Exception(context.getString(R.string.unknown_error)))
         }
     }
 }
