@@ -125,4 +125,3 @@ data class ListeningUiState(
     var recognizedText: String = ""
 )
 
-//dodać get na serwer z aktualnymi stanami urządzeń

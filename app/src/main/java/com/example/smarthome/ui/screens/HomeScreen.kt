@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -122,7 +123,7 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
                     .padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                AppHeader()
+                AppHeader(topPadding = 64.dp)
                 AddDeviceSection { navController.navigate("add_device") }
                 IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
                     Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
@@ -204,7 +205,6 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
                 IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
                     Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
                 }
-                Spacer(modifier = Modifier.height(16.dp))
                 DeviceListSection(devices = devices)
             }
 
@@ -268,12 +268,12 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
 
 
 @Composable
-private fun AppHeader() {
+fun AppHeader(topPadding: Dp = 16.dp) {
     Text(
         text = stringResource(id = R.string.app_name),
         style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 64.dp, bottom = 16.dp)
+        modifier = Modifier.padding(top = topPadding, bottom = 8.dp)
     )
 }
 
