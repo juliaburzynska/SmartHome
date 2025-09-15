@@ -47,6 +47,7 @@ import com.example.smarthome.ui.viewModels.DeviceViewModel
 import kotlinx.coroutines.launch
 
 //po obroceniu ekranu usuwa sie zawartosc pol tekstowych
+// MK: być może wystarczy przesunąć inicjalizację selectedType, customName itd. wyżej zanim wołane jest Vertical/HorizontalAddDeviceScreen
 @Composable
 fun AddDeviceScreen(viewModel: DeviceViewModel, onDeviceAdded: () -> Unit) {
     val configuration = LocalConfiguration.current

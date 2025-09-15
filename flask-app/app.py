@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify
 import sqlite3
 import json
 
+# MK: Już na tym etapie wydzieliłbym osobną klasę do obsługi bazy danych. Po tej stronie uruchomiony ma być również model. Wydzielenie bazy ułatwi implementację potem
+
 app = Flask(__name__)
 DATABASE = 'data/smarthome.db'
 

@@ -76,6 +76,7 @@ class DeviceRepository @Inject constructor(
 
     suspend fun addDevice(name: String, room: String, type: DeviceType): Result<Unit> {
         return try {
+            // MK: client jest trochę zbyt ogólne, może lepiej nazwać to smarthomeApi i wtedy będzie jasne co i gdzie jest wołane
             client.post("${NetworkModule.BASE_URL}/addnewdevice") {
                 contentType(ContentType.Application.Json)
                 setBody(
