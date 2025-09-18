@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.example.smarthome.API.NetworkModule
-import com.example.smarthome.API.NetworkModule.client
+import com.example.smarthome.API.SmartHomeAPI
+import com.example.smarthome.API.SmartHomeAPI.client
 import com.example.smarthome.R
 import com.example.smarthome.util.collectInBackground
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -79,7 +79,7 @@ class DeviceRepository @Inject constructor(
 
     suspend fun addDevice(name: String, room: String, type: DeviceType): Result<Unit> {
         return try {
-            client.post("${NetworkModule.BASE_URL}/addnewdevice") {
+            client.post("${SmartHomeAPI.BASE_URL}/addnewdevice") {
                 contentType(ContentType.Application.Json)
                 setBody(
                     mapOf(
@@ -122,7 +122,7 @@ class DeviceRepository @Inject constructor(
 
     suspend fun refreshFromServer(): Result<Unit> {
         return try {
-            val response = client.get("${NetworkModule.BASE_URL}/actualstates")
+            val response = client.get("${SmartHomeAPI.BASE_URL}/actualstates")
             if (!response.status.isSuccess()) {
                 return Result.failure(Exception(context.getString(R.string.server_error)))
             }

@@ -4,7 +4,7 @@ import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.smarthome.API.NetworkModule
+import com.example.smarthome.API.SmartHomeAPI
 import com.example.smarthome.R
 import com.example.smarthome.data.VoiceRecognizer
 import com.example.smarthome.model.DeviceRepository
@@ -60,7 +60,7 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun sendRecognizedTextToServer(text: String, context: Context) {
         try {
-            val response = NetworkModule.client.post("${NetworkModule.BASE_URL}/recognize") {
+            val response = SmartHomeAPI.client.post("${SmartHomeAPI.BASE_URL}/recognize") {
                 contentType(ContentType.Application.Json)
                 setBody(Command(text))
             }
