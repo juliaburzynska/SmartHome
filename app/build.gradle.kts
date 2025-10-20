@@ -10,7 +10,11 @@ plugins {
 android {
     namespace = "com.example.smarthome"
     compileSdk = 35
-
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
     defaultConfig {
         applicationId = "com.example.smarthome"
         minSdk = 24
@@ -44,6 +48,12 @@ android {
     buildFeatures {
         compose = true
     }
+    packaging {
+        resources {
+            excludes.add("META-INF/LICENSE-notice.md")
+            excludes.add("META-INF/LICENSE.md")
+        }
+    }
 }
 
 dependencies {
@@ -74,10 +84,15 @@ dependencies {
 
     // Tests
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.ktor.client.mock)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
+    androidTestImplementation(libs.mockk.android)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 
     // DataStore
     implementation(libs.androidx.datastore)
@@ -102,3 +117,4 @@ dependencies {
     // Desugaring
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 }
+

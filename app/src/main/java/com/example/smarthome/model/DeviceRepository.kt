@@ -1,16 +1,15 @@
 package com.example.smarthome.model
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import com.example.smarthome.API.SmartHomeAPI
-import com.example.smarthome.API.SmartHomeAPI.client
 import com.example.smarthome.R
 import com.example.smarthome.util.collectInBackground
 import dagger.hilt.android.qualifiers.ApplicationContext
-import io.ktor.client.plugins.ClientRequestException
-import io.ktor.client.plugins.ServerResponseException
+import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -28,12 +27,12 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.dataStore by preferencesDataStore(name = "devices")
-
 @Singleton
 class DeviceRepository @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val deviceStateFactory: DeviceStateFactory
+    private val dataStore: DataStore<Preferences>,
+    private val deviceStateFactory: DeviceStateFactory,
+    private val client: HttpClient = SmartHomeAPI.client
 ) {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -68,7 +67,7 @@ class DeviceRepository @Inject constructor(
     }
 
     private fun loadDevices() {
-        context.dataStore.data.map { preferences ->
+        dataStore.data.map { preferences ->
             preferences[devicesKey]
         }.map { jsonString ->
             jsonString?.let { json.decodeFromString<List<Device>>(it) } ?: emptyList()
@@ -79,7 +78,7 @@ class DeviceRepository @Inject constructor(
 
     suspend fun addDevice(name: String, room: String, type: DeviceType): Result<Unit> {
         return try {
-            client.post("${SmartHomeAPI.BASE_URL}/addnewdevice") {
+            val response = client.post("${SmartHomeAPI.BASE_URL}/addnewdevice") {
                 contentType(ContentType.Application.Json)
                 setBody(
                     mapOf(
@@ -90,6 +89,15 @@ class DeviceRepository @Inject constructor(
                 )
             }
 
+            if (!response.status.isSuccess()) {
+                val errorMessage = when (response.status.value) {
+                    400 -> context.getString(R.string.invalid_data)
+                    409 -> context.getString(R.string.device_already_exists)
+                    else -> context.getString(R.string.server_error)
+                }
+                return Result.failure(Exception(errorMessage))
+            }
+
             val initialState = deviceStateFactory.createState(type)
             val newDevice = Device(name, room, type, initialState)
             val updatedList = _devices.value + newDevice
@@ -97,15 +105,6 @@ class DeviceRepository @Inject constructor(
             saveDevices(updatedList)
 
             Result.success(Unit)
-        } catch (e: ClientRequestException) {
-            val errorMessage = when (e.response.status.value) {
-                400 -> context.getString(R.string.invalid_data)
-                409 -> context.getString(R.string.device_already_exists)
-                else -> context.getString(R.string.server_error)
-            }
-            Result.failure(Exception(errorMessage))
-        } catch (e: ServerResponseException) {
-            Result.failure(Exception(context.getString(R.string.server_error)))
         } catch (e: IOException) {
             Result.failure(Exception(context.getString(R.string.network_error)))
         } catch (e: Exception) {
@@ -115,7 +114,7 @@ class DeviceRepository @Inject constructor(
 
     private suspend fun saveDevices(devices: List<Device>) {
         val jsonString = json.encodeToString(devices)
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[devicesKey] = jsonString
         }
     }

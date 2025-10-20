@@ -7,7 +7,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 object SmartHomeAPI {
-    val client = HttpClient(CIO) {
+    var client = HttpClient(CIO) {
         expectSuccess = true
         install(ContentNegotiation) {
             json(Json {
@@ -18,5 +18,5 @@ object SmartHomeAPI {
         }
     }
 
-    const val BASE_URL = "http://10.0.2.2:5000"
+    var BASE_URL = "http://10.0.2.2:5000"
 }
