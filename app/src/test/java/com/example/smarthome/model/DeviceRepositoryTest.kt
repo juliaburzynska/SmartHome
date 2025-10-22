@@ -66,7 +66,7 @@ class DeviceRepositoryTest {
         }
         return DeviceRepository(
             context = mockContext,
-            dataStore = mockDataStore, // 👈 używamy mocka!
+            dataStore = mockDataStore,
             deviceStateFactory = deviceStateFactory,
             client = client
         )
@@ -171,6 +171,21 @@ class DeviceRepositoryTest {
             } else {
                 error("Unexpected request")
             }
+        }
+
+        repository = createRepository(mockEngine)
+
+        val result = repository.addDevice("Lampka", "Salon", type)
+        assertTrue(result.isFailure)
+    }
+
+    @Test
+    fun `addDevice returns failure on exception`() = runTest {
+        val type = DeviceType.LIGHT
+        coEvery { deviceStateFactory.createState(type) } returns LightState()
+
+        val mockEngine = MockEngine { _ ->
+            throw RuntimeException("Unexpected")
         }
 
         repository = createRepository(mockEngine)

@@ -1,21 +1,22 @@
 package com.example.smarthome.ui.viewModels
 
-import android.content.Context
-import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.smarthome.API.SmartHomeAPI
-import com.example.smarthome.R
 import com.example.smarthome.data.VoiceRecognizer
 import com.example.smarthome.model.DeviceRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import javax.inject.Inject
@@ -23,7 +24,8 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val voiceRecognizer: VoiceRecognizer,
-    private val deviceRepository: DeviceRepository
+    private val deviceRepository: DeviceRepository,
+    private val client: HttpClient = SmartHomeAPI.client
 ) : ViewModel() {
 
     @Serializable
@@ -34,90 +36,70 @@ class HomeViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ListeningUiState())
     val uiState: StateFlow<ListeningUiState> = _uiState
 
+    private val _uiEvent = MutableSharedFlow<HomeUiEvent>()
+    val uiEvent: SharedFlow<HomeUiEvent> = _uiEvent.asSharedFlow()
 
     fun startVoiceRecognition() {
         voiceRecognizer.startVoiceRecognition(_uiState)
     }
 
-    fun onRecognizedTextChange(text: String, context: Context) {
+    fun onRecognizedTextChange(text: String) {
         if (text.isNotBlank()) {
             viewModelScope.launch {
-                sendRecognizedTextToServer(text, context)
+                sendRecognizedTextToServer(text)
             }
         }
     }
 
-    fun refreshDevicesOnce(context: Context) {
+    fun refreshDevicesOnce() {
         viewModelScope.launch {
             val result = deviceRepository.refreshFromServer()
             if (result.isFailure) {
-                val message = result.exceptionOrNull()?.message
-                    ?: context.getString(R.string.unknown_error)
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                _uiEvent.emit(HomeUiEvent.RefreshFailed)
             }
         }
     }
 
-    private suspend fun sendRecognizedTextToServer(text: String, context: Context) {
+    private suspend fun sendRecognizedTextToServer(text: String) {
         try {
-            val response = SmartHomeAPI.client.post("${SmartHomeAPI.BASE_URL}/recognize") {
+            val response = client.post("${SmartHomeAPI.BASE_URL}/recognize") {
                 contentType(ContentType.Application.Json)
                 setBody(Command(text))
             }
 
             when {
                 response.status.isSuccess() -> {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.command_sent_successfully),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    _uiEvent.emit(HomeUiEvent.CommandSentSuccess)
                 }
 
                 response.status.value in 400..499 -> {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.command_send_failed_network),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    _uiEvent.emit(HomeUiEvent.CommandSendFailedNetwork)
                 }
 
                 response.status.value in 500..599 -> {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.command_send_failed_server),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    _uiEvent.emit(HomeUiEvent.CommandSendFailedServer)
                 }
 
                 else -> {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.command_send_failed_unknown),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    _uiEvent.emit(HomeUiEvent.CommandSendFailedUnknown)
                 }
             }
         } catch (e: java.net.UnknownHostException) {
-            Toast.makeText(
-                context,
-                context.getString(R.string.command_send_failed_network),
-                Toast.LENGTH_SHORT
-            ).show()
+            _uiEvent.emit(HomeUiEvent.CommandSendFailedNetwork)
         } catch (e: java.net.SocketTimeoutException) {
-            Toast.makeText(
-                context,
-                context.getString(R.string.command_send_failed_network),
-                Toast.LENGTH_SHORT
-            ).show()
+            _uiEvent.emit(HomeUiEvent.CommandSendFailedNetwork)
         } catch (e: Exception) {
-            Toast.makeText(
-                context,
-                context.getString(R.string.command_send_failed_unknown),
-                Toast.LENGTH_SHORT
-            ).show()
+            _uiEvent.emit(HomeUiEvent.CommandSendFailedUnknown)
         }
     }
+}
+
+sealed interface HomeUiEvent {
+    data object CommandSentSuccess : HomeUiEvent
+    data object CommandSendFailedNetwork : HomeUiEvent
+    data object CommandSendFailedServer : HomeUiEvent
+    data object CommandSendFailedUnknown : HomeUiEvent
+    data object RefreshFailed : HomeUiEvent
 }
 
 data class ListeningUiState(

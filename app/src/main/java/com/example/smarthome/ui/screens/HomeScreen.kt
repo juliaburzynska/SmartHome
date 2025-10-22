@@ -1,6 +1,7 @@
 package com.example.smarthome.ui.screens
 
 import android.content.res.Configuration
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +54,7 @@ import com.example.smarthome.R
 import com.example.smarthome.ui.components.AddDeviceSection
 import com.example.smarthome.ui.components.DeviceListSection
 import com.example.smarthome.ui.permissions.RememberAudioPermissionState
+import com.example.smarthome.ui.viewModels.HomeUiEvent
 import com.example.smarthome.ui.viewModels.HomeViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -63,10 +65,23 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val configuration = LocalConfiguration.current
 
+    LaunchedEffect(viewModel) {
+        viewModel.uiEvent.collect { event ->
+            val message = when (event) {
+                HomeUiEvent.CommandSentSuccess -> R.string.command_sent_successfully
+                HomeUiEvent.CommandSendFailedNetwork -> R.string.command_send_failed_network
+                HomeUiEvent.CommandSendFailedServer -> R.string.command_send_failed_server
+                HomeUiEvent.CommandSendFailedUnknown -> R.string.command_send_failed_unknown
+                HomeUiEvent.RefreshFailed -> R.string.network_error
+            }
+            Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
+        }
+    }
+
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (isActive) {
-                viewModel.refreshDevicesOnce(context)
+                viewModel.refreshDevicesOnce()
                 delay(30_000)
             }
         }
@@ -85,7 +100,6 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
 
 @Composable
 private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
-    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
@@ -97,7 +111,7 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
 
     LaunchedEffect(uiState.recognizedText) {
         if (uiState.recognizedText.isNotBlank()) {
-            viewModel.onRecognizedTextChange(uiState.recognizedText, context)
+            viewModel.onRecognizedTextChange(uiState.recognizedText)
         }
     }
 
@@ -125,7 +139,7 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
             ) {
                 AppHeader(topPadding = 64.dp)
                 AddDeviceSection { navController.navigate("add_device") }
-                IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
+                IconButton(onClick = { viewModel.refreshDevicesOnce() }) {
                     Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
                 }
                 DeviceListSection(devices = devices)
@@ -162,7 +176,6 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
 
 @Composable
 private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
-    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
@@ -174,7 +187,7 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
 
     LaunchedEffect(uiState.recognizedText) {
         if (uiState.recognizedText.isNotBlank()) {
-            viewModel.onRecognizedTextChange(uiState.recognizedText, context)
+            viewModel.onRecognizedTextChange(uiState.recognizedText)
         }
     }
 
@@ -202,7 +215,7 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
             ) {
                 AppHeader()
                 AddDeviceSection { navController.navigate("add_device") }
-                IconButton(onClick = { viewModel.refreshDevicesOnce(context) }) {
+                IconButton(onClick = { viewModel.refreshDevicesOnce() }) {
                     Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
                 }
                 DeviceListSection(devices = devices)
