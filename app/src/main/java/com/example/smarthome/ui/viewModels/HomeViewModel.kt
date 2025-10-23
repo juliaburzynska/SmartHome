@@ -23,7 +23,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val voiceRecognizer: VoiceRecognizer,
+    val voiceRecognizer: VoiceRecognizer,
     private val deviceRepository: DeviceRepository,
     private val client: HttpClient = SmartHomeAPI.client
 ) : ViewModel() {

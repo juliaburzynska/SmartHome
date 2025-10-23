@@ -4,7 +4,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class InitialDeviceStateFactoryTest {
+class DeviceStateFactoryTest {
 
     private val factory = InitialDeviceStateFactory()
 

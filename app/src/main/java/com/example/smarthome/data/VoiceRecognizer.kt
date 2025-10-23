@@ -35,7 +35,6 @@ class VoiceRecognizer @Inject constructor(
 
     private val coroutineScope = CoroutineScope(Dispatchers.Main)
 
-
     fun startVoiceRecognition(uiState: MutableStateFlow<ListeningUiState>) {
         uiState.value = uiState.value.copy(isListening = true, recognizedText = "")
         speechRecognizer?.setRecognitionListener(object : RecognitionListener {
@@ -50,18 +49,7 @@ class VoiceRecognizer @Inject constructor(
             override fun onEndOfSpeech() {}
 
             override fun onError(error: Int) {
-                val errorMessageRes: Int = when (error) {
-                    ERROR_AUDIO -> R.string.voice_error_network
-                    ERROR_CLIENT -> R.string.voice_error_other
-                    ERROR_INSUFFICIENT_PERMISSIONS -> R.string.voice_error_insufficient_permissions
-                    ERROR_NETWORK -> R.string.voice_error_network
-                    ERROR_NETWORK_TIMEOUT -> R.string.voice_error_timeout
-                    ERROR_NO_MATCH -> R.string.voice_error_no_match
-                    ERROR_RECOGNIZER_BUSY -> R.string.voice_error_busy
-                    ERROR_SERVER -> R.string.voice_error_server
-                    ERROR_SPEECH_TIMEOUT -> R.string.voice_error_timeout
-                    else -> R.string.voice_error_other
-                }
+                val errorMessageRes = mapErrorToMessage(error)
                 Toast.makeText(context, context.getString(errorMessageRes), Toast.LENGTH_SHORT)
                     .show()
                 uiState.value = uiState.value.copy(isListening = false)
@@ -94,5 +82,20 @@ class VoiceRecognizer @Inject constructor(
         }
 
         speechRecognizer?.startListening(intent)
+    }
+}
+
+fun mapErrorToMessage(error: Int): Int {
+    return when (error) {
+        ERROR_AUDIO -> R.string.voice_error_network
+        ERROR_CLIENT -> R.string.voice_error_other
+        ERROR_INSUFFICIENT_PERMISSIONS -> R.string.voice_error_insufficient_permissions
+        ERROR_NETWORK -> R.string.voice_error_network
+        ERROR_NETWORK_TIMEOUT -> R.string.voice_error_timeout
+        ERROR_NO_MATCH -> R.string.voice_error_no_match
+        ERROR_RECOGNIZER_BUSY -> R.string.voice_error_busy
+        ERROR_SERVER -> R.string.voice_error_server
+        ERROR_SPEECH_TIMEOUT -> R.string.voice_error_timeout
+        else -> R.string.voice_error_other
     }
 }

@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -234,7 +235,7 @@ private fun CustomNameField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(text = stringResource(id = R.string.custom_name)) },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.testTag("custom_name_field").fillMaxWidth()
     )
 }
 
@@ -247,7 +248,7 @@ private fun RoomField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(text = stringResource(id = R.string.room)) },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.testTag("room_field").fillMaxWidth()
     )
 }
 
@@ -302,7 +303,8 @@ private fun AddDeviceButton(
         enabled = true,
         modifier = Modifier
             .height(56.dp)
-            .fillMaxWidth(0.7f),
+            .fillMaxWidth(0.7f)
+            .testTag("add_device_button"),
         shape = RoundedCornerShape(50),
     ) {
         Text(text = stringResource(id = R.string.add_device))

@@ -23,8 +23,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
-private const val USER_PREFERENCES = "user_preferences"
-
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
@@ -68,6 +66,4 @@ object AppModule {
             }
         }
     }
-
-
 }

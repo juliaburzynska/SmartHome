@@ -22,7 +22,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.example.smarthome.CustomTestRunner"
     }
 
     buildTypes {
@@ -54,6 +54,10 @@ android {
             excludes.add("META-INF/LICENSE.md")
         }
     }
+    kapt {
+        correctErrorTypes = true
+        generateStubs = true
+    }
 }
 
 dependencies {
@@ -70,13 +74,13 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
+    testImplementation(libs.junit.junit)
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 
     androidTestImplementation(libs.hilt.android.testing)
+    androidTestImplementation(libs.androidx.navigation.testing)
     kaptAndroidTest(libs.hilt.compiler)
-    testImplementation(libs.hilt.android.testing)
-    kaptTest(libs.hilt.compiler)
 
     // Compose debugging
     debugImplementation(libs.androidx.ui.tooling)

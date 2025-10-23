@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -227,53 +228,11 @@ private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHos
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = stringResource(id = R.string.press_and_speak),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(bottom = 16.dp)
+                VoiceInputSection(
+                    isListening = uiState.isListening,
+                    hasPermission = hasPermission,
+                    onMicClick = { viewModel.startVoiceRecognition() }
                 )
-
-                Box(
-                    modifier = Modifier
-                        .size(160.dp)
-                        .background(
-                            color = if (uiState.isListening) MaterialTheme.colorScheme.error
-                            else MaterialTheme.colorScheme.primary,
-                            shape = CircleShape
-                        )
-                        .clickable(enabled = hasPermission) {
-                            viewModel.startVoiceRecognition()
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (uiState.isListening) Icons.Filled.Mic else Icons.Filled.MicOff,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(72.dp)
-                    )
-                }
-
-                if (uiState.isListening || uiState.recognizedText.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(24.dp))
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                MaterialTheme.colorScheme.surface,
-                                shape = MaterialTheme.shapes.medium
-                            )
-                            .padding(16.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = uiState.recognizedText.ifEmpty { stringResource(id = R.string.listening) },
-                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
             }
         }
     }
@@ -305,25 +264,31 @@ private fun VoiceInputSection(
         modifier = Modifier.padding(bottom = 16.dp)
     )
 
-    Box(
-        modifier = Modifier
-            .size(160.dp)
-            .background(
-                color = if (isListening) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.primary,
-                shape = CircleShape
-            )
-            .clickable(enabled = hasPermission) {
-                onMicClick()
-            },
-        contentAlignment = Alignment.Center
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = if (isListening) Icons.Filled.Mic else Icons.Filled.MicOff,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier.size(72.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(160.dp)
+                .testTag("mic_button")
+                .background(
+                    color = if (isListening) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.primary,
+                    shape = CircleShape
+                )
+                .clickable(enabled = hasPermission) {
+                    onMicClick()
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isListening) Icons.Filled.Mic else Icons.Filled.MicOff,
+                contentDescription = if (isListening) "MicOn" else "MicOff",
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(72.dp)
+            )
+        }
+
         if (!hasPermission) {
             Text(
                 text = stringResource(id = R.string.mic_permissions),
