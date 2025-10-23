@@ -27,13 +27,9 @@ def add_new_device():
 
     default_state = DEVICE_TYPES[device_type]["default_state"]
 
-    try:
-        device = add_device(name, room, device_type, default_state)
-        if device is None:
-            return jsonify({"error": "Device with this name and room already exists"}), 409
-    except Exception as e:
-        return jsonify({"error": "Invalid data"}), 400
-
+    device = add_device(name, room, device_type, default_state)
+    if device is None:
+        return jsonify({"error": "Device with this name and room already exists"}), 409
     return jsonify(device), 201
 
 
