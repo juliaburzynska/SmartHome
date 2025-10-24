@@ -15,7 +15,8 @@ import androidx.core.content.ContextCompat
 @Composable
 fun RememberAudioPermissionState(
     onPermissionGranted: () -> Unit,
-    onPermissionDenied: () -> Unit
+    onPermissionDenied: () -> Unit,
+    autoRequestPermission: Boolean = true
 ) {
     val context = LocalContext.current
     val activity = context as? Activity ?: return
@@ -38,7 +39,7 @@ fun RememberAudioPermissionState(
     }
 
     LaunchedEffect(Unit) {
-        if (!hasPermission) {
+        if (!hasPermission && autoRequestPermission) {
             ActivityCompat.requestPermissions(
                 activity,
                 arrayOf(Manifest.permission.RECORD_AUDIO),

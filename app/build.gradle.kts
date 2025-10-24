@@ -74,6 +74,7 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
+    implementation(libs.androidx.rules)
     testImplementation(libs.junit.junit)
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
@@ -106,6 +107,8 @@ dependencies {
 
     // KotlinX Serialization
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
 
     // Ktor
     implementation(libs.ktor.client.core)

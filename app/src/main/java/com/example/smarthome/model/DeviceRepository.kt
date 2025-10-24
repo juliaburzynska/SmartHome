@@ -32,7 +32,7 @@ class DeviceRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dataStore: DataStore<Preferences>,
     private val deviceStateFactory: DeviceStateFactory,
-    private val client: HttpClient = SmartHomeAPI.client
+    private val client: HttpClient
 ) {
     private val json = Json {
         ignoreUnknownKeys = true

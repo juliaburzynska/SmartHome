@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.rule.GrantPermissionRule
 import com.example.smarthome.R
 import com.example.smarthome.model.DeviceType
 import com.example.smarthome.ui.viewModels.DeviceViewModel
@@ -22,6 +23,9 @@ class AddDeviceScreenTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
+
+    @get:Rule
+    val permissionRule = GrantPermissionRule.grant("android.permission.RECORD_AUDIO")
 
     @MockK(relaxed = true)
     private lateinit var mockViewModel: DeviceViewModel

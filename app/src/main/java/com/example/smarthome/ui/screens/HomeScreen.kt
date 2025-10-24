@@ -61,7 +61,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
+fun HomeScreen(viewModel: HomeViewModel,
+               navController: NavHostController,
+               autoRequestPermission: Boolean = true
+) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val configuration = LocalConfiguration.current
@@ -90,24 +93,28 @@ fun HomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
 
     when (configuration.orientation) {
         Configuration.ORIENTATION_LANDSCAPE -> {
-            HorizontalHomeScreen(viewModel = viewModel, navController = navController)
+            HorizontalHomeScreen(viewModel = viewModel, navController = navController, autoRequestPermission = autoRequestPermission)
         }
 
         else -> {
-            VerticalHomeScreen(viewModel = viewModel, navController = navController)
+            VerticalHomeScreen(viewModel = viewModel, navController = navController, autoRequestPermission = autoRequestPermission)
         }
     }
 }
 
 @Composable
-private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
+private fun VerticalHomeScreen(viewModel: HomeViewModel,
+                               navController: NavHostController,
+                               autoRequestPermission: Boolean = true
+) {
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
 
     RememberAudioPermissionState(
         onPermissionGranted = { hasPermission = true },
-        onPermissionDenied = { hasPermission = false }
+        onPermissionDenied = { hasPermission = false },
+        autoRequestPermission = autoRequestPermission
     )
 
     LaunchedEffect(uiState.recognizedText) {
@@ -176,14 +183,18 @@ private fun VerticalHomeScreen(viewModel: HomeViewModel, navController: NavHostC
 }
 
 @Composable
-private fun HorizontalHomeScreen(viewModel: HomeViewModel, navController: NavHostController) {
+private fun HorizontalHomeScreen(viewModel: HomeViewModel,
+                                 navController: NavHostController,
+                                 autoRequestPermission: Boolean = true
+) {
     val uiState by viewModel.uiState.collectAsState()
     val devices by viewModel.devices.collectAsState()
     var hasPermission by remember { mutableStateOf(false) }
 
     RememberAudioPermissionState(
         onPermissionGranted = { hasPermission = true },
-        onPermissionDenied = { hasPermission = false }
+        onPermissionDenied = { hasPermission = false },
+        autoRequestPermission = autoRequestPermission
     )
 
     LaunchedEffect(uiState.recognizedText) {

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.rule.GrantPermissionRule
 import com.example.smarthome.R
 import com.example.smarthome.model.Device
 import com.example.smarthome.model.DeviceType
@@ -34,6 +35,9 @@ class HomeScreenTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
+
+    @get:Rule
+    val permissionRule = GrantPermissionRule.grant("android.permission.RECORD_AUDIO")
 
     @MockK(relaxed = true)
     private lateinit var mockNavController: androidx.navigation.NavHostController
@@ -335,14 +339,14 @@ class HomeScreenTest {
         }
         composeTestRule.onNodeWithContentDescription("MicOn").assertIsDisplayed()
     }
+}
 
-    private fun createFakeViewModel(
-        devices: List<Device>, uiState: ListeningUiState = ListeningUiState()
-    ): HomeViewModel {
-        val fakeVm = mockk<HomeViewModel>(relaxed = true)
-        every { fakeVm.devices } returns MutableStateFlow(devices).asStateFlow()
-        every { fakeVm.uiState } returns MutableStateFlow(uiState).asStateFlow()
-        every { fakeVm.uiEvent } returns MutableSharedFlow<HomeUiEvent>().asSharedFlow()
-        return fakeVm
-    }
+fun createFakeViewModel(
+    devices: List<Device>, uiState: ListeningUiState = ListeningUiState()
+): HomeViewModel {
+    val fakeVm = mockk<HomeViewModel>(relaxed = true)
+    every { fakeVm.devices } returns MutableStateFlow(devices).asStateFlow()
+    every { fakeVm.uiState } returns MutableStateFlow(uiState).asStateFlow()
+    every { fakeVm.uiEvent } returns MutableSharedFlow<HomeUiEvent>().asSharedFlow()
+    return fakeVm
 }

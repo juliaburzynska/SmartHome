@@ -19,6 +19,8 @@ mockk = "1.13.10"
 coroutinesTest = "1.9.0"
 junitJunit = "4.12"
 nav_version = "2.7.5"
+kotlinx-coroutines = "1.9.0"
+rules = "1.7.0"
 
 [libraries]
 # AndroidX core
@@ -61,6 +63,8 @@ ktor-client-mock = { group = "io.ktor", name = "ktor-client-mock", version.ref =
 
 # KotlinX
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 
 # Material
 google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
@@ -77,6 +81,7 @@ mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 mockk-android = { group = "io.mockk", name = "mockk-android", version.ref = "mockk" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 junit-junit = { group = "junit", name = "junit", version.ref = "junitJunit" }
+androidx-rules = { group = "androidx.test", name = "rules", version.ref = "rules" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
