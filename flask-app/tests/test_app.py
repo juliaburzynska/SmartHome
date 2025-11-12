@@ -1,4 +1,6 @@
 import json
+from unittest.mock import patch
+
 import pytest
 from sqlalchemy import create_engine
 
@@ -90,8 +92,6 @@ def test_add_duplicate_device(client, sample_device_types):
 
 def test_get_actual_states_empty(client):
     response = client.get("/actualstates")
-    print("Response status:", response.status_code)
-    print("Response data:", response.data)  # 👈 to pokaże błąd!
     assert response.status_code == 200
     assert json.loads(response.data) == []
 
@@ -112,7 +112,151 @@ def test_get_actual_states_with_devices(client, sample_device_types):
     assert ac["state"]["targetTemperature"] == 21
     assert ac["state"]["isHeating"] == False
 
+@patch("app.get_all_devices", side_effect=Exception("DB error"))
+def test_get_actual_states_exception(mock_get, client):
+    resp = client.get("/actualstates")
+    data = json.loads(resp.data)
+    assert resp.status_code == 500
+    assert "DB error" in data["error"]
 
-def test_recognize_endpoint(client):
-    response = client.post("/recognize", json={"command": "Turn on the light"})
-    assert response.status_code == 200
+def add_test_device(client, sample_device_types):
+    app_module.DEVICE_TYPES = sample_device_types
+    client.post("/addnewdevice", json={"name": "TV", "room": "Living Room", "type": "light"})
+
+@patch("app.ollama_client.chat")
+def test_recognize_llm_markdown_json(mock_chat, client, sample_device_types):
+    add_test_device(client, sample_device_types)
+
+    llm_output = """```json
+{
+  "action": "update_state",
+  "device": {"name": "TV", "room": "Living Room"},
+  "new_state": {"isOn": true}
+}
+```"""
+
+    mock_chat.return_value = {"message": {"content": llm_output}}
+
+    resp = client.post("/recognize", json={"command": "Włącz TV"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 200
+    assert data["state"]["isOn"] is True
+
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_unknown_action(mock_chat, client):
+    mock_chat.return_value = {
+        "message": {"content": json.dumps({"action": "unknown", "reason": "nie rozpoznano"})}
+    }
+
+    resp = client.post("/recognize", json={"command": "coś niezrozumiałego"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 200
+    assert data["action"] == "unknown"
+    assert "reason" in data
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_empty_command(mock_chat, client):
+    resp = client.post("/recognize", json={"command": " "})
+    assert resp.status_code == 400
+    assert "Empty command" in json.loads(resp.data)["error"]
+    mock_chat.assert_not_called()
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_invalid_json_from_llm(mock_chat, client, sample_device_types):
+    add_test_device(client, sample_device_types)
+
+    mock_chat.return_value = {"message": {"content": "niepoprawny_json"}}
+
+    resp = client.post("/recognize", json={"command": "Włącz światło"})
+    assert resp.status_code == 500
+    assert "Invalid JSON" in json.loads(resp.data)["error"]
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_invalid_structure(mock_chat, client, sample_device_types):
+    add_test_device(client, sample_device_types)
+
+    mock_chat.return_value = {"message": {"content": json.dumps({"action": "update_state"})}}
+
+    resp = client.post("/recognize", json={"command": "Włącz coś"})
+    data = json.loads(resp.data)
+    assert resp.status_code == 500
+    assert "Invalid structure" in data["error"]
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_invalid_state_key(mock_chat, client, sample_device_types):
+    add_test_device(client, sample_device_types)
+
+    mock_chat.return_value = {
+        "message": {
+            "content": json.dumps({
+                "action": "update_state",
+                "device": {"name": "TV", "room": "Living Room"},
+                "new_state": {"invalidKey": 123}
+            })
+        }
+    }
+
+    resp = client.post("/recognize", json={"command": "Zmień kolor TV"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 400
+    assert "Invalid state keys" in data["error"]
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_change_stateType(mock_chat, client, sample_device_types):
+    add_test_device(client, sample_device_types)
+
+    mock_chat.return_value = {
+        "message": {
+            "content": json.dumps({
+                "action": "update_state",
+                "device": {"name": "TV", "room": "Living Room"},
+                "new_state": {"stateType": "thermostat"}
+            })
+        }
+    }
+
+    resp = client.post("/recognize", json={"command": "Zmień typ TV"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 400
+    assert "not allowed" in data["error"]
+
+
+@patch("app.ollama_client.chat")
+def test_recognize_device_not_found(mock_chat, client):
+    mock_chat.return_value = {
+        "message": {
+            "content": json.dumps({
+                "action": "update_state",
+                "device": {"name": "TV", "room": "Kitchen"},
+                "new_state": {"isOn": True}
+            })
+        }
+    }
+
+    resp = client.post("/recognize", json={"command": "Włącz TV w kuchni"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 400
+    assert "not found" in data["error"]
+
+@patch("app.ollama_client.chat", side_effect=Exception("connection error"))
+def test_recognize_llm_request_fails(mock_chat, client):
+    resp = client.post("/recognize", json={"command": "Włącz TV"})
+    data = json.loads(resp.data)
+
+    assert resp.status_code == 500
+    assert "LLM request failed" in data["error"]
+
+
+

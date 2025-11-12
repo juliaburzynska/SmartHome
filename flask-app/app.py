@@ -89,6 +89,7 @@ Zasady:
 @app.route("/addnewdevice", methods=["POST"])
 def add_new_device():
     data = request.get_json()
+    print(data)
 
     if not all(k in data for k in ("name", "room", "type")):
         return jsonify({"error": "Missing name, room or type"}), 400
