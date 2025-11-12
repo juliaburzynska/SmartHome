@@ -72,16 +72,12 @@ class HomeViewModel @Inject constructor(
                     _uiEvent.emit(HomeUiEvent.CommandSentSuccess)
                 }
 
-                response.status.value in 400..499 -> {
+                response.status.value == 400 -> {
                     _uiEvent.emit(HomeUiEvent.CommandSendFailedNetwork)
                 }
 
-                response.status.value in 500..599 -> {
+                response.status.value == 500 -> {
                     _uiEvent.emit(HomeUiEvent.CommandSendFailedServer)
-                }
-
-                else -> {
-                    _uiEvent.emit(HomeUiEvent.CommandSendFailedUnknown)
                 }
             }
         } catch (e: java.net.UnknownHostException) {
