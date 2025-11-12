@@ -73,7 +73,8 @@ def add_device(name, room, type_, state_dict):
 
         device = Device(name=name, room=room, type=type_)
         for k, v in state_dict.items():
-            device.states.append(DeviceState(key=k, value=str(v)))
+            if k != "type":
+                device.states.append(DeviceState(key=k, value=str(v)))
 
         session.add(device)
         session.commit()
@@ -84,3 +85,25 @@ def get_all_devices():
     with Session(engine) as session:
         devices = session.query(Device).all()
         return [d.to_dict() for d in devices]
+
+
+def update_device_state(name, room, new_state):
+    with Session(engine) as session:
+        device = session.query(Device).filter_by(name=name, room=room).first()
+        if not device:
+            return None, f"Device '{name}' in '{room}' not found"
+
+        if "stateType" in new_state:
+            return None, "Modification of device type is not allowed"
+
+        existing_keys = {s.key for s in device.states}
+        invalid_keys = [k for k in new_state.keys() if k not in existing_keys]
+        if invalid_keys:
+            return None, f"Invalid state keys: {invalid_keys}"
+
+        for state in device.states:
+            if state.key in new_state:
+                state.value = str(new_state[state.key])
+
+        session.commit()
+        return device.to_dict(), None

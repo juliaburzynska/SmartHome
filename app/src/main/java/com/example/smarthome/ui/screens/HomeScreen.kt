@@ -86,7 +86,7 @@ fun HomeScreen(viewModel: HomeViewModel,
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (isActive) {
                 viewModel.refreshDevicesOnce()
-                delay(30_000)
+                delay(5_000)
             }
         }
     }
