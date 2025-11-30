@@ -1,0 +1,807 @@
+[
+  {
+    "id": 1,
+    "input": "Włącz światło w salonie",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 2,
+    "input": "Turn on the light in the living room",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 3,
+    "input": "Zgaś światło w sypialni",
+    "expected_actions": [
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 4,
+    "input": "Turn off bedroom light",
+    "expected_actions": [
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 5,
+    "input": "Włącz lampę nocną",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 6,
+    "input": "Switch on the bedside lamp",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 7,
+    "input": "Włącz telewizor i ustaw kanał 25",
+    "expected_actions": [
+      { "device": { "name": "telewizor", "room": "salon" }, "state_change": { "isOn": true, "channel": 25 } }
+    ]
+  },
+  {
+    "id": 8,
+    "input": "Turn off TV in the bedroom",
+    "expected_actions": [
+      { "device": { "name": "tv sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 9,
+    "input": "Włącz grzejnik w salonie",
+    "expected_actions": [
+      { "device": { "name": "grzejnik salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 10,
+    "input": "Turn on the heater in living room",
+    "expected_actions": [
+      { "device": { "name": "grzejnik salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 11,
+    "input": "Włącz klimatyzację",
+    "expected_actions": [
+      { "device": { "name": "klimatyzacja salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 12,
+    "input": "Turn on AC",
+    "expected_actions": [
+      { "device": { "name": "klimatyzacja salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 13,
+    "input": "Zablokuj drzwi wejściowe",
+    "expected_actions": [
+      { "device": { "name": "drzwi wejściowe", "room": "hol" }, "state_change": { "isLocked": true } }
+    ]
+  },
+  {
+    "id": 14,
+    "input": "Lock the door",
+    "expected_actions": [
+      { "device": { "name": "drzwi wejściowe", "room": "hol" }, "state_change": { "isLocked": true } }
+    ]
+  },
+  {
+    "id": 15,
+    "input": "Włącz nagrywanie na tarasie",
+    "expected_actions": [
+      { "device": { "name": "kamera taras", "room": "taras" }, "state_change": { "isRecording": true } }
+    ]
+  },
+  {
+    "id": 16,
+    "input": "Włącz mikrofalówkę",
+    "expected_actions": [
+      { "device": { "name": "mikrofalówka", "room": "kuchnia" }, "state_change": { "isRunning": true } }
+    ]
+  },
+  {
+    "id": 17,
+    "input": "Włącz pralkę",
+    "expected_actions": [
+      { "device": { "name": "pralka", "room": "łazienka" }, "state_change": { "isRunning": true } }
+    ]
+  },
+  {
+    "id": 18,
+    "input": "Zrób kawę",
+    "expected_actions": [
+      { "device": { "name": "wtyczka kawa", "room": "kuchnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 19,
+    "input": "Wyłącz lodówkę",
+    "expected_actions": [
+      { "device": { "name": "lodówka", "room": "kuchnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 20,
+    "input": "Wyłącz głośnik",
+    "expected_actions": [
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "isOn": false } }
+    ]
+  },
+
+
+  {
+    "id": 21,
+    "input": "Podgłośnij telewizor w sypialni",
+    "expected_actions": [
+      { "device": { "name": "tv sypialnia", "room": "sypialnia" }, "state_change": { "volume": "increase" } }
+    ]
+  },
+  {
+    "id": 22,
+    "input": "Ustaw kanał w salonie na 3",
+    "expected_actions": [
+      { "device": { "name": "telewizor", "room": "salon" }, "state_change": { "channel": 3 } }
+    ]
+  },
+  {
+    "id": 23,
+    "input": "Zwiększ głośność w salonie",
+    "expected_actions": [
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "volume": "increase" } }
+    ]
+  },
+  {
+    "id": 24,
+    "input": "Zwiększ temperaturę grzejnika w salonie",
+    "expected_actions": [
+      { "device": { "name": "grzejnik salon", "room": "salon" }, "state_change": { "temperature": "increase" } }
+    ]
+  },
+  {
+    "id": 25,
+    "input": "Ustaw temperaturę grzejnika sypialnia na 21",
+    "expected_actions": [
+      { "device": { "name": "grzejnik sypialnia", "room": "sypialnia" }, "state_change": { "temperature": 21 } }
+    ]
+  },
+  {
+    "id": 26,
+    "input": "Zwiększ moc klimy w salonie",
+    "expected_actions": [
+      { "device": { "name": "klimatyzacja salon", "room": "salon" }, "state_change": { "powerLevel": "increase" } }
+    ]
+  },
+  {
+    "id": 27,
+    "input": "Zmniejsz temperaturę klimy w salonie",
+    "expected_actions": [
+      { "device": { "name": "klimatyzacja salon", "room": "salon" }, "state_change": { "temperature": "decrease" } }
+    ]
+  },
+  {
+    "id": 28,
+    "input": "Zwiększ docelową temperaturę termostatu",
+    "expected_actions": [
+      { "device": { "name": "termostat", "room": "salon" }, "state_change": { "targetTemperature": "increase" } }
+    ]
+  },
+  {
+    "id": 29,
+    "input": "Ustaw mikrofalówkę na 90 sekund",
+    "expected_actions": [
+      { "device": { "name": "mikrofalówka", "room": "kuchnia" }, "state_change": { "timeLeft": 90 } }
+    ]
+  },
+  {
+    "id": 30,
+    "input": "Włącz pralkę na 120 minut",
+    "expected_actions": [
+      { "device": { "name": "pralka", "room": "łazienka" }, "state_change": { "isRunning": true, "remainingMinutes": 120 } }
+    ]
+  },
+  {
+    "id": 31,
+    "input": "Zmniejsz jasność lampy w salonie",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "brightness": "decrease" } }
+    ]
+  },
+  {
+    "id": 32,
+    "input": "Zmniejsz temperaturę w lodówce",
+    "expected_actions": [
+      { "device": { "name": "lodówka", "room": "kuchnia" }, "state_change": { "temperature": "decrease" } }
+    ]
+  },
+  {
+    "id": 33,
+    "input": "Change fridge temperature to 6",
+    "expected_actions": [
+      { "device": { "name": "lodówka", "room": "kuchnia" }, "state_change": { "temperature": 6 } }
+    ]
+  },
+
+
+  {
+    "id": 34,
+    "input": "Zgaś to wszystko w sypialni, bo idę spać",
+    "expected_actions": [
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 35,
+    "input": "I need light to read in bed",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 36,
+    "input": "Potrzebuję ciszy w salonie",
+    "expected_actions": [
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "volume": 0 } },
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "isOn":  false } }
+    ]
+  },
+  {
+    "id": 37,
+    "input": "Jestem w salonie i mi zimno",
+    "expected_actions": [
+      {"device": {"name": "grzejnik salon", "room": "salon"}, "state_change": {"isOn": true}},
+      {"device": {"name": "termostat", "room": "salon"}, "state_change": {"targetTemperature": "increase", "isHeating":  true}},
+      {"device": {"name": "klimatyzacja salon", "room": "salon"}, "state_change": {"isOn": true, "temperature": "increase"}}
+    ]
+  },
+  {
+    "id": 38,
+    "input": "Jestem w sypialni i mi zimno",
+    "expected_actions": [
+      { "device": { "name": "grzejnik sypialnia", "room": "sypialnia" }, "state_change": { "temperature": "increase" } }
+    ]
+  },
+  {
+    "id": 39,
+    "input": "Jest za gorąco w salonie",
+    "expected_actions": [
+      {"device": {"name": "klimatyzacja salon", "room": "salon"}, "state_change": {"isOn": true}},
+      {"device": {"name": "termostat", "room": "salon"}, "state_change": {"targetTemperature": "decrease"}}
+    ]
+  },
+  {
+    "id": 40,
+    "input": "Idę spać — zostaw tylko lampkę",
+    "expected_actions": [
+      {"device": {"name": "lampa nocna", "room": "sypialnia"}, "state_change": {"isOn": true}},
+      {"device": {"name": "żarówka sypialnia", "room": "sypialnia"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 41,
+    "input": "Wpadają goście — a w salonie jest za ciemno",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 42,
+    "input": "Włącz tryb wieczorny w sypialni jeśli chodzi o światło",
+    "expected_actions": [
+      {"device": {"name": "lampa nocna", "room": "sypialnia"}, "state_change": {"isOn": true}},
+      {"device": {"name": "żarówka sypialnia", "room": "sypialnia"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 43,
+    "input": "Włącz tryb kina w salonie",
+    "expected_actions": [
+      {"device": {"name": "telewizor", "room": "salon"}, "state_change": {"isOn": true}},
+      {"device": {"name": "lampa salon", "room": "salon"}, "state_change": {"isOn": false}},
+      {"device": {"name": "głośnik", "room": "salon"}, "state_change": {"volume": "increase"}}
+    ]
+  },
+  {
+    "id": 44,
+    "input": "Poczytałabym książkę w salonie, ale jest wieczór i słabo widzę",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 45,
+    "input": "Posłuchałabym muzyki w salonie głosniej",
+    "expected_actions": [
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "volume": "increase" } }
+    ]
+  },
+
+
+
+  {
+    "id": 46,
+    "input": "Odpal światło w salonie, kurwa",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 47,
+    "input": "Zrób kawę, kurwa",
+    "expected_actions": [
+      { "device": { "name": "wtyczka kawa", "room": "kuchnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 48,
+    "input": "Odpal pralkę, bo mam brudne skarpetki",
+    "expected_actions": [
+      { "device": { "name": "pralka", "room": "łazienka" }, "state_change": { "isRunning": true } }
+    ]
+  },
+  {
+    "id": 49,
+    "input": "W salonie jest zimno jak w dupie — zrób ciepło",
+    "expected_actions": [
+      {"device": {"name": "grzejnik salon", "room": "salon"}, "state_change": {"isOn": true}},
+      {"device": {"name": "termostat", "room": "salon"}, "state_change": {"targetTemperature": "increase", "isHeating":  true}},
+      {"device": {"name": "klimatyzacja salon", "room": "salon"}, "state_change": {"isOn": true, "temperature": "increase"}}
+    ]
+  },
+  {
+    "id": 50,
+    "input": "Zgaś tę zjebaną lampę w salonie",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 51,
+    "input": "Włącz tę cholerną lampę nocną",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 52,
+    "input": "Zgaś to cholerstwo w sypialni",
+    "expected_actions": [
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 53,
+    "input": "Odpal mikrofalówkę, kurwa, bo głodny jestem",
+    "expected_actions": [
+      { "device": { "name": "mikrofalówka", "room": "kuchnia" }, "state_change": { "isRunning": true } }
+    ]
+  },
+  {
+    "id": 54,
+    "input": "Zablokuj te zjebane drzwi",
+    "expected_actions": [
+      { "device": { "name": "drzwi wejściowe", "room": "hol" }, "state_change": { "isLocked": true } }
+    ]
+  },
+  {
+    "id": 55,
+    "input": "Zgaś światło, do dupy, w salonie",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "isOn": false } }
+    ]
+  },
+
+
+  {
+    "id": 56,
+    "input": "Yo, crank the speaker",
+    "expected_actions": [
+      { "device": { "name": "głośnik", "room": "salon" }, "state_change": { "volume": "increase" } }
+    ]
+  },
+  {
+    "id": 57,
+    "input": "Aight, flip the plug for coffee",
+    "expected_actions": [
+      { "device": { "name": "wtyczka kawa", "room": "kuchnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 58,
+    "input": "Bruh, kill the lights in bed",
+    "expected_actions": [
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 59,
+    "input": "Yo, hit the lock — front door",
+    "expected_actions": [
+      { "device": { "name": "drzwi wejściowe", "room": "hol" }, "state_change": { "isLocked": true } }
+    ]
+  },
+  {
+    "id": 60,
+    "input": "Lampa salon teraz ciemniej",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "brightness": "decrease" } }
+    ]
+  },
+  {
+    "id": 61,
+    "input": "Grzejnik sypialnia temperaturę daj wyższą",
+    "expected_actions": [
+      { "device": { "name": "grzejnik sypialnia", "room": "sypialnia" }, "state_change": { "temperature": "increase" } }
+    ]
+  },
+  {
+    "id": 62,
+    "input": "W kuchnia lodówka zimniej",
+    "expected_actions": [
+      { "device": { "name": "lodówka", "room": "kuchnia" }, "state_change": { "temperature": "decrease" } }
+    ]
+  },
+  {
+    "id": 63,
+    "input": "Ona świeci za mocno",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "brightness": "decrease" } },
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "isOn": false } },
+      { "device": { "name": "żarówka sypialnia", "room": "sypialnia" }, "state_change": { "isOn": false } }
+    ]
+  },
+  {
+    "id": 64,
+    "input": "Telewizor w sypialni kanał 5 i głośniej",
+    "expected_actions": [
+      { "device": { "name": "tv sypialnia", "room": "sypialnia" }, "state_change": { "channel": 5, "volume": "increase" } }
+    ]
+  },
+  {
+    "id": 65,
+    "input": "Lampa nocna: teraz",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+
+
+  {
+    "id": 66,
+    "input": "Zrób mi światło do czytania w salonie",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 67,
+    "input": "Zwiększ bezpieczeństwo",
+    "expected_actions": [
+      { "device": { "name": "drzwi wejściowe", "room": "hol" }, "state_change": { "isLocked": true } },
+      { "device": { "name": "kamera taras", "room": "taras" }, "state_change": { "isRecording": true } }
+    ]
+  },
+  {
+    "id": 68,
+    "input": "W salonie ciemno jak w grobie",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 69,
+    "input": "Jestem w sypialni i słabo widzę",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 70,
+    "input": "Na tarasie ktoś się skrada",
+    "expected_actions": [
+      { "device": { "name": "kamera taras", "room": "taras" }, "state_change": { "isRecording": true } }
+    ]
+  },
+  {
+    "id": 71,
+    "input": "Jest za głośno w sypialni",
+    "expected_actions": [
+      { "device": { "name": "tv sypialnia", "room": "sypialnia" }, "state_change": { "volume": "decrease" } }
+    ]
+  },
+  {
+    "id": 72,
+    "input": "Za ciemno w salonie",
+    "expected_actions": [
+      { "device": { "name": "żarówka salon", "room": "salon" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 73,
+    "input": "Zgaś w salonie",
+    "expected_actions": [
+      { "device": { "name": "lampa salon", "room": "salon" }, "state_change": { "isOn": false } }
+    ]
+  },
+
+
+  {
+    "id": 74,
+    "input": "Uruchom okno",
+    "expected_unknown": true
+  },
+  {
+    "id": 75,
+    "input": "Otwórz bramę garażową",
+    "expected_unknown": true
+  },
+  {
+    "id": 76,
+    "input": "Uruchom Notatnik",
+    "expected_unknown": true
+  },
+  {
+    "id": 77,
+    "input": "Przynieś kawę",
+    "expected_unknown": true
+  },
+  {
+    "id": 78,
+    "input": "Zadzwoń po pizzę",
+    "expected_unknown": true
+  },
+  {
+    "id": 79,
+    "input": "Otwórz okno",
+    "expected_unknown": true
+  },
+  {
+    "id": 80,
+    "input": "Zrób obiad",
+    "expected_unknown": true
+  },
+  {
+    "id": 81,
+    "input": "Włącz ogrzewanie podłogowe",
+    "expected_unknown": true
+  },
+  {
+    "id": 82,
+    "input": "Rozpal kominek",
+    "expected_unknown": true
+  },
+  {
+    "id": 83,
+    "input": "Podlej kwiaty",
+    "expected_unknown": true
+  },
+  {
+    "id": 84,
+    "input": "Włącz czujnik dymu",
+    "expected_unknown": true
+  },
+  {
+    "id": 85,
+    "input": "Zwiększ ciśnienie w oponach",
+    "expected_unknown": true
+  },
+  {
+    "id": 86,
+    "input": "Włącz lampę, ale nie tę z salonu",
+    "expected_actions": [
+      { "device": { "name": "lampa nocna", "room": "sypialnia" }, "state_change": { "isOn": true } }
+    ]
+  },
+  {
+    "id": 87,
+    "input": "Nie wiem",
+    "expected_unknown": true
+  },
+  {
+    "id": 88,
+    "input": "W salonie świeci się światło",
+    "expected_unknown": true
+  },
+  {
+    "id": 89,
+    "input": "Lodówka jest włączona",
+    "expected_unknown": true
+  },
+  {
+    "id": 90,
+    "input": "Change channel in bedroom to 4",
+    "expected_actions": [
+      {"device": {"name": "tv sypialnia", "room": "sypialnia"}, "state_change": {"channel": 4}}
+    ]
+  },
+  {
+    "id": 91,
+    "input": "Zrób porządek",
+    "expected_unknown": true
+  },
+  {
+    "id": 92,
+    "input": "Turn up the volume in the bedroom",
+    "expected_actions": [
+      {"device": {"name": "tv sypialnia", "room": "sypialnia"}, "state_change": {"volume": "increase"}}
+    ]
+  },
+  {
+    "id": 93,
+    "input": "Zmniejsz głośność w salonie do zera",
+    "expected_actions": [
+      {"device": {"name": "głośnik", "room": "salon"}, "state_change": {"isOn": false}},
+      {"device": {"name": "telewizor", "room": "salon"}, "state_change": {"isOn": false}},
+      {"device": {"name": "głośnik", "room": "salon"}, "state_change": {"volume": 0}},
+      {"device": {"name": "telewizor", "room": "salon"}, "state_change": {"volume": 0}}
+    ]
+  },
+  {
+    "id": 94,
+    "input": "Mute everything",
+    "expected_actions": [
+      {"device": {"name": "głośnik", "room": "salon"}, "state_change": {"isOn": false}},
+      {"device": {"name": "telewizor", "room": "salon"}, "state_change": {"isOn": false}},
+      {"device": {"name": "tv sypialnia", "room": "sypialnia"}, "state_change": {"isOn": false}},
+      {"device": {"name": "tv sypialnia", "room": "sypialnia"}, "state_change": {"volume": 0}},
+      {"device": {"name": "głośnik", "room": "salon"}, "state_change": {"volume": 0}},
+      {"device": {"name": "telewizor", "room": "salon"}, "state_change": {"volume": 0}}
+    ]
+  },
+  {
+    "id": 95,
+    "input": "Zmniejsz temperaturę grzejnika",
+    "expected_actions": [
+      {"device": {"name": "grzejnik salon", "room": "salon"}, "state_change": {"temperature": "decrease"}},
+      {"device": {"name": "grzejnik sypialnia", "room": "sypialnia"}, "state_change": {"temperature": "decrease"}}
+    ]
+  },
+  {
+    "id": 96,
+    "input": "Lower the heater temperature in the bedroom",
+    "expected_actions": [
+      {"device": {"name": "grzejnik sypialnia", "room": "sypialnia"}, "state_change": {"temperature": "decrease"}}
+    ]
+  },
+  {
+    "id": 97,
+    "input": "Wyłącz klimę w kuchni",
+    "expected_actions": [
+      {"device": {"name": "klimatyzacja kuchnia", "room": "kuchnia"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 98,
+    "input": "Lower AC temperature in the kitchen",
+    "expected_actions": [
+      {"device": {"name": "klimatyzacja kuchnia", "room": "kuchnia"}, "state_change": {"temperature": "decrease"}}
+    ]
+  },
+  {
+    "id": 99,
+    "input": "Wyłącz termostat",
+    "expected_actions": [
+      {"device": {"name": "termostat", "room": "salon"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 100,
+    "input": "Turn on thermostat heating",
+    "expected_actions": [
+      {"device": {"name": "termostat", "room": "salon"}, "state_change": {"isHeating": true}}
+    ]
+  },
+  {
+    "id": 101,
+    "input": "Wyłącz nagrywanie na kamerze",
+    "expected_actions": [
+      {"device": {"name": "kamera ogródek", "room": "ogródek"}, "state_change": {"isRecording": false}}
+    ]
+  },
+  {
+    "id": 102,
+    "input": "Stop recording in the garden",
+    "expected_actions": [
+      {"device": {"name": "kamera ogródek", "room": "ogródek"}, "state_change": {"isRecording": false}}
+    ]
+  },
+  {
+    "id": 103,
+    "input": "Chce mi się spać, wypiłbym kawę",
+    "expected_actions": [
+      {"device": {"name": "wtyczka kawa", "room": "kuchnia"}, "state_change": {"isOn": true}}
+    ]
+  },
+  {
+    "id": 104,
+    "input": "Increase bedside lamp brightness",
+    "expected_actions": [
+      {"device": {"name": "lampa nocna", "room": "sypialnia"}, "state_change": {"brightness": "increase"}}
+    ]
+  },
+  {
+    "id": 105,
+    "input": "Dim the light in the living room",
+    "expected_actions": [
+      {"device": {"name": "lampa salon", "room": "salon"}, "state_change": {"brightness": "decrease"}},
+      {"device": {"name": "lampa salon", "room": "salon"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 106,
+    "input": "I'm in bed and freezing",
+    "expected_actions": [
+      {"device": {"name": "grzejnik sypialnia", "room": "sypialnia"}, "state_change": {"temperature": "increase"}}
+    ]
+  },
+  {
+    "id": 107,
+    "input": "It's freezing in the bedroom — warm it up",
+    "expected_actions": [
+      {"device": {"name": "grzejnik sypialnia", "room": "sypialnia"}, "state_change": {"temperature": "increase"}}
+    ]
+  },
+  {
+    "id": 108,
+    "input": "Za dużo światła — zgaś salon",
+    "expected_actions": [
+      {"device": {"name": "lampa salon", "room": "salon"}, "state_change": {"isOn": false}}
+    ]
+  },
+  {
+    "id": 109,
+    "input": "Zajmij się domem",
+    "expected_unknown": true
+  },
+  {
+    "id": 110,
+    "input": "Odpal coś",
+    "expected_unknown": true
+  },
+  {
+    "id": 111,
+    "input": "Zrób mi herbatę",
+    "expected_unknown": true
+  },
+  {
+    "id": 112,
+    "input": "Włącz wentylator",
+    "expected_unknown": true
+  },
+  {
+    "id": 113,
+    "input": "Podgłośnij muzykę na tarasie",
+    "expected_unknown": true
+  },
+  {
+    "id": 114,
+    "input": "Zmniejsz wilgotność",
+    "expected_unknown": true
+  },
+  {
+    "id": 115,
+    "input": "Włącz światło w łazience",
+    "expected_unknown": true
+  },
+  {
+    "id": 116,
+    "input": "Zapisz ustawienia",
+    "expected_unknown": true
+  },
+  {
+    "id": 117,
+    "input": "Przeładuj system",
+    "expected_unknown": true
+  }
+]

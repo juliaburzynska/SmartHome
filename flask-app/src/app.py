@@ -5,9 +5,9 @@ from ollama import Client
 
 app = Flask(__name__)
 
-ollama_client = Client(host='http://192.168.0.196:11434')
+ollama_client = Client(host='http://192.168.2.101:11434')
 
-with open("device_types.json", "r") as f:
+with open("../device_types.json", "r") as f:
     DEVICE_TYPES = json.load(f)
 
 @app.route("/recognize", methods=["POST"])
@@ -43,7 +43,11 @@ Zwróć wyłącznie poprawny JSON w formacie:
 
 Zasady:
 - Nie wolno zmieniać ani usuwać klucza "stateType".
-- Można zmieniać tylko klucze, które już istnieją w stanie danego urządzenia.
+- Można zmieniać wartość dla więcej niż jednego klucza stanu jednocześnie.
+- Zawsze zwracaj uwagę na aktualny stan urządzenia, podany razem z listą urządzeń, nie ustawiaj takiego stanu, jaki już był.
+- Można zmieniać tylko klucze, które już istnieją w stanie danego urządzenia, nie zmieniaj nazw kluczy.
+- Jednocześnie możesz zmieniać stan tylko jednego urządzenia.
+- Możesz zmieniać stan tylko i wyłącznie urządzeń z listy.
 - Jeśli nie da się rozpoznać polecenia, zwróć:
 {{ "action": "unknown", "reason": "opis dlaczego" }}
 """
