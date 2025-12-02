@@ -5,7 +5,7 @@ import pandas as pd
 from datetime import datetime
 from ollama import Client
 
-MODEL = 'qwen3:30b'
+MODEL = 'deepseek-r1:1.5b'
 OLLAMA_HOST = "http://192.168.0.196:11434"
 
 # ===========================
@@ -132,12 +132,13 @@ Zasady:
 """
 
 
-if __name__ == "__main__":
+def main(model=MODEL, ollama_host=OLLAMA_HOST):
+
     try:
-        ollama = Client(host=OLLAMA_HOST)
+        ollama = Client(host=ollama_host)
         ollama.list()
     except Exception as e:
-        print(f"❌ Nie można połączyć z Ollama ({OLLAMA_HOST}): {e}")
+        print(f"❌ Nie można połączyć z Ollama ({ollama_host}): {e}")
         sys.exit(1)
 
     try:
@@ -150,14 +151,14 @@ if __name__ == "__main__":
     passed = 0
     results = []
 
-    print(f"▶️  Uruchamiam {len(test_cases)} testów (model: {MODEL})...\n")
+    print(f"▶️  Uruchamiam {len(test_cases)} testów (model: {model})...\n")
 
     for case in test_cases:
         print(f"🧪 [{case['id']}] {case['input']}")
         prompt = build_prompt(DEVICES, case["input"])
 
         try:
-            resp = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}], stream=False)
+            resp = ollama.chat(model=model, messages=[{"role": "user", "content": prompt}], stream=False)
             output = resp['message']['content'].strip()
 
             if output.startswith("```"):
@@ -191,12 +192,12 @@ if __name__ == "__main__":
     df = pd.DataFrame(results)
     success_rate = passed / len(test_cases) * 100
     timestamp = datetime.now().strftime("%Y%m%d_%H%M")
-    filename = f"llm_test_report_{MODEL.replace(':','_')}_{int(success_rate)}pct_{timestamp}.xlsx"
+    filename = f"llm_test_report_{model.replace(':','_')}_{int(success_rate)}pct_{timestamp}.xlsx"
 
     with pd.ExcelWriter(filename, engine="openpyxl") as writer:
         df.to_excel(writer, sheet_name="Results", index=False)
         summary = pd.DataFrame([{
-            "model": MODEL,
+            "model": model,
             "total_tests": len(test_cases),
             "passed": passed,
             "failed": len(test_cases) - passed,
@@ -209,3 +210,20 @@ if __name__ == "__main__":
     print(f"✅ WYNIK: {passed} / {len(test_cases)} ({success_rate:.1f}%)")
     print(f"📦 Raport Excel zapisano: {filename}")
     print("="*70)
+
+
+
+if __name__ == "__main__":
+
+    args = sys.argv[1:]
+
+    if len(args)==2:
+        main(args[0], args[1])
+    elif len(args)==1:
+        main(args[0])
+    else:
+        main()
+
+
+
+   
